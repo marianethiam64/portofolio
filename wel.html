@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bienvenue — Mariane Thiam</title>
+  <style>
+    :root {
+      --accent: #1a6b4a;
+      --gold:   #c9a84c;
+      --bg:     #f8f7f4;
+      --surface: rgba(255,255,255,0.88);
+      --text:   #0d0d0d;
+      --muted:  #666;
+      --border: rgba(0,0,0,0.10);
+    }
+    [data-theme="dark"] {
+      --bg:     #0a0a0a;
+      --surface: rgba(255,255,255,0.07);
+      --text:   #f0ede8;
+      --muted:  #888;
+      --border: rgba(255,255,255,0.10);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body {
+      min-height:100%;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .4s, color .4s;
+    }
+
+    /* FOND ANIMÉ */
+    .bg-orbs { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+    .orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:.30; animation:floatOrb 10s ease-in-out infinite; }
+    .orb-1 { width:560px; height:560px; background:radial-gradient(circle,#1a6b4a,transparent 70%); top:-15%; right:-10%; animation-delay:0s; }
+    .orb-2 { width:420px; height:420px; background:radial-gradient(circle,#c9a84c,transparent 70%); bottom:-10%; left:-8%; animation-delay:-4s; }
+    .orb-3 { width:300px; height:300px; background:radial-gradient(circle,#1a6b4a,transparent 70%); top:40%; left:35%; opacity:.15; animation-delay:-7s; }
+    @keyframes floatOrb {
+      0%,100% { transform:translate(0,0) scale(1); }
+      33%      { transform:translate(25px,-18px) scale(1.03); }
+      66%      { transform:translate(-12px,20px) scale(.97); }
+    }
+
+    /* GRILLE */
+    .bg-grid {
+      position:fixed; inset:0; z-index:0;
+      background-image: linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px), linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 20%, transparent 100%);
+      opacity: .45;
+    }
+    [data-theme="dark"] .bg-grid { background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px); }
+
+    /* WRAPPER */
+    .wrapper {
+      position:relative; z-index:1;
+      min-height:100vh;
+      display:flex; align-items:center; justify-content:center;
+      padding:32px 20px;
+    }
+
+    /* CARTE */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 44px 44px 36px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(0,0,0,.14);
+      animation: cardIn .7s cubic-bezier(.34,1.56,.64,1) both;
+      position: relative;
+    }
+    @keyframes cardIn {
+      from { opacity:0; transform:translateY(36px) scale(.95); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    /* COINS DÉCO */
+    .corner { position:absolute; width:44px; height:44px; border-color:var(--accent); border-style:solid; opacity:.35; pointer-events:none; }
+    .corner-tl { top:14px; left:14px; border-width:2px 0 0 2px; border-radius:6px 0 0 0; }
+    .corner-tr { top:14px; right:14px; border-width:2px 2px 0 0; border-radius:0 6px 0 0; }
+    .corner-bl { bottom:14px; left:14px; border-width:0 0 2px 2px; border-radius:0 0 0 6px; }
+    .corner-br { bottom:14px; right:14px; border-width:0 2px 2px 0; border-radius:0 0 6px 0; }
+
+    /* BADGE */
+    .badge {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 20px; border-radius:50px;
+      border:1px solid var(--border);
+      background:rgba(26,107,74,.09);
+      font-size:.92rem; font-weight:600;
+      color:var(--accent); margin-bottom:24px;
+      letter-spacing:.04em;
+    }
+    .badge-dot {
+      width:8px; height:8px; border-radius:50%;
+      background:#22c55e;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow:0 0 0 0 rgba(34,197,94,.4); }
+      50%      { box-shadow:0 0 0 8px rgba(34,197,94,0); }
+    }
+
+    /* AVATAR — agrandi */
+    .avatar-wrap {
+      position:relative; width:150px; height:150px;
+      margin:0 auto 22px;
+    }
+    .avatar-ring {
+      position:absolute; inset:-8px; border-radius:50%;
+      background:conic-gradient(var(--accent) 0deg,transparent 90deg,var(--gold) 200deg,transparent 280deg,var(--accent) 360deg);
+      animation:spin 7s linear infinite; z-index:0;
+    }
+    .avatar-ring::after {
+      content:''; position:absolute; inset:6px;
+      border-radius:50%; background:var(--bg);
+    }
+    .avatar-inner {
+      position:absolute; inset:9px; border-radius:50%;
+      overflow:hidden; z-index:1; background:#ddd;
+    }
+    .avatar-inner img { width:100%; height:100%; object-fit:cover; object-position:center 5%; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    /* TEXTES — agrandis */
+    .greeting { font-size:.92rem; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px; }
+    .name { font-size:2.6rem; font-weight:800; letter-spacing:-.03em; line-height:1.1; margin-bottom:8px; }
+    .name span { background:linear-gradient(135deg,#1a6b4a,#c9a84c); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .role { font-size:1.05rem; color:var(--muted); margin-bottom:6px; font-weight:500; }
+    .univ { font-size:.9rem; color:var(--muted); margin-bottom:20px; font-style:italic; }
+
+    /* MINI STATS */
+    .mini-stats {
+      display:flex; justify-content:center; gap:0;
+      background:rgba(26,107,74,.06); border:1px solid var(--border);
+      border-radius:14px; padding:14px 0; margin-bottom:20px;
+    }
+    .mstat { display:flex; flex-direction:column; align-items:center; gap:2px; padding:0 20px; border-right:1px solid var(--border); }
+    .mstat:last-child { border-right:none; }
+    .mstat-num { font-size:1.5rem; font-weight:800; background:linear-gradient(135deg,#1a6b4a,#c9a84c); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; }
+    .mstat-lbl { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+
+    /* TAGS TECH */
+    .tech-row { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin-bottom:20px; }
+    .ttag { font-size:.76rem; font-weight:600; color:var(--accent); background:rgba(26,107,74,.08); border:1px solid rgba(26,107,74,.2); padding:4px 12px; border-radius:20px; }
+
+    /* DIVIDER */
+    .divider { display:flex; align-items:center; gap:12px; margin:0 0 20px; color:var(--muted); font-size:.78rem; letter-spacing:.08em; }
+    .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--border); }
+
+    /* DESCRIPTION */
+    .desc { font-size:1rem; line-height:1.78; color:var(--muted); margin-bottom:22px; }
+    .desc strong { color:var(--text); font-weight:700; }
+
+    /* QR CODE — agrandi */
+    .qr-wrap { display:flex; flex-direction:column; align-items:center; gap:10px; margin-bottom:22px; }
+    .qr-label { font-size:.88rem; color:var(--accent); font-weight:700; letter-spacing:.06em; }
+    .qr-box {
+      width:170px; height:170px; border-radius:16px;
+      background:#fff; padding:9px;
+      border:3px solid var(--accent);
+      box-shadow:0 8px 28px rgba(26,107,74,.25);
+      transition:transform .3s, box-shadow .3s;
+      cursor:pointer; display:block;
+    }
+    .qr-box:hover { transform:scale(1.06); box-shadow:0 14px 40px rgba(26,107,74,.38); }
+    .qr-box img { width:100%; height:100%; object-fit:contain; display:block; }
+    .qr-sub { font-size:.8rem; color:var(--muted); }
+
+    /* BOUTONS */
+    .actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; gap:9px;
+      padding:14px 30px; border-radius:50px;
+      font-size:.98rem; font-weight:600;
+      cursor:pointer; border:none;
+      transition:all .3s cubic-bezier(.34,1.56,.64,1);
+      text-decoration:none; font-family:inherit;
+    }
+    .btn-primary { background:var(--accent); color:#fff; box-shadow:0 6px 20px rgba(26,107,74,.38); }
+    .btn-primary:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(26,107,74,.48); }
+    .btn-ghost { background:var(--surface); color:var(--text); border:1px solid var(--border); backdrop-filter:blur(8px); }
+    .btn-ghost:hover { transform:translateY(-4px); box-shadow:0 6px 20px rgba(0,0,0,.10); }
+    .btn svg { width:17px; height:17px; }
+
+    /* FOOTER CARD */
+    .card-footer { margin-top:28px; padding-top:18px; border-top:1px solid var(--border); font-size:.8rem; color:var(--muted); }
+
+    /* THEME BTN */
+    .theme-btn { position:fixed; top:20px; right:20px; width:42px; height:42px; border-radius:50%; background:var(--surface); border:1px solid var(--border); backdrop-filter:blur(12px); cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:10; transition:all .3s; }
+    .theme-btn:hover { transform:scale(1.1); }
+    .icon-sun,.icon-moon { width:18px; height:18px; color:var(--text); }
+    .icon-moon { display:none; }
+    [data-theme="dark"] .icon-sun  { display:none; }
+    [data-theme="dark"] .icon-moon { display:block; }
+
+    /* LANG BTN — avec drapeau */
+    .lang-btn {
+      position:fixed; top:20px; right:72px;
+      padding:7px 14px; border-radius:10px;
+      background:var(--surface); border:1px solid var(--border);
+      backdrop-filter:blur(12px); cursor:pointer;
+      font-size:.85rem; font-weight:800; color:var(--text);
+      z-index:10; transition:all .3s; font-family:inherit;
+      display:flex; align-items:center; gap:5px;
+    }
+    .lang-btn:hover { transform:scale(1.06); color:var(--accent); border-color:var(--accent); }
+
+    /* SCROLL HINT */
+    .scroll-hint { display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:18px; color:var(--muted); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; animation:bounceScroll 2.5s ease-in-out infinite; }
+    .scroll-line { width:1px; height:32px; background:linear-gradient(to bottom,var(--accent),transparent); }
+    @keyframes bounceScroll { 0%,100%{transform:translateY(0);opacity:1} 50%{transform:translateY(7px);opacity:.5} }
+
+    /* PARTICULES */
+    .particle { position:fixed; border-radius:50%; pointer-events:none; z-index:0; animation:floatPart var(--dur,8s) var(--del,0s) infinite ease-in-out; }
+    @keyframes floatPart {
+      0%   { transform:translateY(110vh) scale(0); opacity:0; }
+      10%  { opacity:.4; }
+      90%  { opacity:.15; }
+      100% { transform:translateY(-10vh) scale(1.1); opacity:0; }
+    }
+
+    @media(max-width:520px){
+      .card { padding:32px 22px 28px; }
+      .name { font-size:2rem; }
+      .actions { flex-direction:column; }
+      .btn { justify-content:center; }
+      .mstat { padding:0 12px; }
+      .mstat-num { font-size:1.2rem; }
+      .avatar-wrap { width:120px; height:120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- Boutons UI -->
+  <button class="theme-btn" id="themeBtn" aria-label="Changer le thème">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+  </button>
+  <button class="lang-btn" id="langBtn">
+    <span id="lang-flag">🇫🇷</span>
+    <span id="lang-text">FR</span>
+  </button>
+
+  <!-- Carte principale -->
+  <div class="wrapper">
+    <div class="card">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <p class="badge">
+        <span class="badge-dot"></span>
+        <span id="txt-badge">Disponible pour collaboration</span>
+      </p>
+
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar-inner">
+          <img src="./images/photo.jpeg" alt="Mariane Thiam"
+               onerror="this.parentElement.style.background='linear-gradient(135deg,#1a6b4a,#c9a84c)';this.style.display='none'"/>
+        </div>
+      </div>
+
+      <p class="greeting" id="txt-greeting">Bienvenue sur mon portfolio</p>
+      <h1 class="name">Mariane <span>Thiam</span></h1>
+      <p class="role" id="txt-role">Géomaticienne &amp; Développeuse Web</p>
+      <p class="univ" id="txt-univ">L2 Géomatique · Université Iba Der Thiam de Thiès 🇸🇳</p>
+
+      <!-- Mini stats -->
+      <div class="mini-stats">
+        <div class="mstat"><span class="mstat-num">8</span><span class="mstat-lbl" id="txt-stat1">Projets</span></div>
+        <div class="mstat"><span class="mstat-num">12</span><span class="mstat-lbl" id="txt-stat2">Outils</span></div>
+        <div class="mstat"><span class="mstat-num">3</span><span class="mstat-lbl" id="txt-stat3">Domaines</span></div>
+        <div class="mstat"><span class="mstat-num">100%</span><span class="mstat-lbl" id="txt-stat4">Passion</span></div>
+      </div>
+
+      <!-- Tags tech -->
+      <div class="tech-row">
+        <span class="ttag">🗺️ QGIS</span>
+        <span class="ttag">💻 HTML/CSS/JS</span>
+        <span class="ttag">🐍 Python</span>
+        <span class="ttag">📊 R Studio</span>
+        <span class="ttag">🛰️ <span id="txt-tag-tele">Télédétection</span></span>
+      </div>
+
+      <div class="divider" id="txt-divider">Accéder au portfolio</div>
+
+      <p class="desc" id="txt-desc">
+        Je crée des <str ong>cartes interactives</strong>, des outils <strong>SIG</strong> et des interfaces web modernes
+        pour visualiser et analyser le territoire africain.
+      </p>
+
+      <!-- QR CODE -->
+      <div class="qr-wrap">
+        <p class="qr-label" id="txt-qr-label">📱 SCANNER POUR ENTRER</p>
+        <a href="./index.html" class="qr-box" title="Scanner pour accéder au portfolio">
+          <img src="./images/qrcode.png" alt="QR Code Portfolio"/>
+        </a>
+        <p class="qr-sub" id="txt-qr-sub">Ou cliquez sur le bouton ci-dessous</p>
+      </div>
+
+      <!-- Boutons -->
+      <div class="actions">
+        <a href="./index.html" class="btn btn-primary" id="btn-enter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <span id="txt-btn-enter">Entrer dans le portfolio</span>
+        </a>
+        <a href="https://github.com/marianethiam64" target="_blank" rel="noopener" class="btn btn-ghost" id="btn-gh">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.749 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span id="txt-btn-gh">Voir GitHub</span>
+        </a>
+      </div>
+
+      <p class="card-footer" id="txt-footer">
+        © 2025 Mariane Thiam · Technologie Web 1 · L2 Géomatique
+      </p>
+
+      <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <span id="txt-scroll">Défiler</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // THÈME
+  var theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  });
+
+  // TRADUCTIONS COMPLÈTES
+  var texts = {
+    fr: {
+      badge:'Disponible pour collaboration', greeting:'Bienvenue sur mon portfolio',
+      role:'Géomaticienne & Développeuse Web', univ:'L2 Géomatique · Université Iba Der Thiam de Thiès 🇸🇳',
+      divider:'Accéder au portfolio',
+      desc:'Je crée des <strong>cartes interactives</strong>, des outils <strong>SIG</strong> et des interfaces web modernes pour visualiser et analyser le territoire africain.',
+      qrLabel:'📱 SCANNER POUR ENTRER', qrSub:'Ou cliquez sur le bouton ci-dessous',
+      btnEnter:'Entrer dans le portfolio', btnGh:'Voir GitHub',
+      footer:'© 2025 Mariane Thiam · Technologie Web 1 · L2 Géomatique',
+      stat1:'Projets', stat2:'Outils', stat3:'Domaines', stat4:'Passion',
+      tele:'Télédétection', scroll:'Défiler', flag:'🇫🇷', langLabel:'FR'
+    },
+    en: {
+      badge:'Available for collaboration', greeting:'Welcome to my portfolio',
+      role:'Geomatics Specialist & Web Developer', univ:'L2 Geomatics · Iba Der Thiam University of Thiès 🇸🇳',
+      divider:'Access the portfolio',
+      desc:'I create <strong>interactive maps</strong>, <strong>GIS</strong> tools and modern web interfaces to visualize and analyze the African territory.',
+      qrLabel:'📱 SCAN TO ENTER', qrSub:'Or click the button below',
+      btnEnter:'Enter the portfolio', btnGh:'View GitHub',
+      footer:'© 2025 Mariane Thiam · Web Technology 1 · L2 Geomatics',
+      stat1:'Projects', stat2:'Tools', stat3:'Domains', stat4:'Passion',
+      tele:'Remote Sensing', scroll:'Scroll', flag:'🇬🇧', langLabel:'EN'
+    }
+  };
+
+  var lang = localStorage.getItem('lang') || ((navigator.language||'fr').startsWith('fr') ? 'fr' : 'en');
+
+  function applyLang(l){
+    var t = texts[l];
+    document.getElementById('txt-badge').textContent    = t.badge;
+    document.getElementById('txt-greeting').textContent = t.greeting;
+    document.getElementById('txt-role').textContent     = t.role;
+    document.getElementById('txt-univ').textContent     = t.univ;
+    document.getElementById('txt-divider').textContent  = t.divider;
+    document.getElementById('txt-desc').innerHTML       = t.desc;
+    document.getElementById('txt-qr-label').textContent = t.qrLabel;
+    document.getElementById('txt-qr-sub').textContent   = t.qrSub;
+    document.getElementById('txt-btn-enter').textContent= t.btnEnter;
+    document.getElementById('txt-btn-gh').textContent   = t.btnGh;
+    document.getElementById('txt-footer').textContent   = t.footer;
+    document.getElementById('txt-stat1').textContent    = t.stat1;
+    document.getElementById('txt-stat2').textContent    = t.stat2;
+    document.getElementById('txt-stat3').textContent    = t.stat3;
+    document.getElementById('txt-stat4').textContent    = t.stat4;
+    document.getElementById('txt-tag-tele').textContent = t.tele;
+    document.getElementById('txt-scroll').textContent   = t.scroll;
+    document.getElementById('lang-flag').textContent    = t.flag;
+    document.getElementById('lang-text').textContent    = t.langLabel;
+    document.documentElement.lang = l;
+    localStorage.setItem('lang', l);
+  }
+
+  applyLang(lang);
+
+  document.getElementById('langBtn').addEventListener('click', function(){
+    lang = lang === 'fr' ? 'en' : 'fr';
+    applyLang(lang);
+  });
+
+  // PARTICULES
+  var colors = ['#1a6b4a','#c9a84c','#22c55e','#2ed186'];
+  for(var i = 0; i < 14; i++){
+    var p = document.createElement('div');
+    p.className = 'particle';
+    var size = Math.random()*6+3;
+    p.style.cssText = 'left:'+(Math.random()*100)+'vw;width:'+size+'px;height:'+size+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';--dur:'+(Math.random()*8+7)+'s;--del:'+(-Math.random()*10)+'s;opacity:.3;';
+    document.body.appendChild(p);
+  }
+  </script>
+</body>
+</html>

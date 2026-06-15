@@ -4389,8 +4389,8 @@ input, textarea    { font-size: 1rem !important; }
   .filter-bar, .tech-band, .scroll-indicator, .animated-figures,
   .hero-bg, .hero-particles, .hero-photo-ring, .card-footer,
   .project-search-wrap, .carousel-indicators, .contact-card-map,
-  #gallery-modal, .hero-social, .hero-badge, #scroll-down-btn,
-  #copy-link-btn, #go-top-left, .btn-reset, .form-actions,
+  #gallery-modal, .hero-social, .hero-badge,
+  .btn-reset, .form-actions,
   .about-carousel, #stats, .footer-links, #recommend-btn,
   #visitor-notif, #interests { display: none !important; }
 
@@ -5458,3 +5458,53 @@ body.surprise-open {
 #presentation-btn{ position:fixed; bottom:148px; right:84px;  z-index:900; }
 #pdf-btn         { position:fixed; bottom:208px; right:28px;  z-index:900; }
 #game-start-btn  { position:fixed; bottom:208px; right:84px;  z-index:900; }
+
+/* ════ BOUTONS GAUCHE VISIBLES ════ */
+#scroll-down-btn {
+  position:fixed!important; bottom:144px!important; left:28px!important;
+  width:42px!important; height:42px!important; border-radius:50%!important;
+  background:var(--surface)!important; border:2px solid var(--accent)!important;
+  color:var(--accent)!important; display:flex!important;
+  align-items:center!important; justify-content:center!important;
+  cursor:pointer!important; z-index:850!important;
+  box-shadow:0 4px 14px rgba(26,107,74,.3)!important;
+  transition:all .3s ease!important; backdrop-filter:blur(8px)!important;
+}
+#copy-link-btn {
+  position:fixed!important; bottom:94px!important; left:28px!important;
+  width:42px!important; height:42px!important; border-radius:50%!important;
+  background:var(--surface)!important; border:2px solid var(--accent)!important;
+  color:var(--accent)!important; display:flex!important;
+  align-items:center!important; justify-content:center!important;
+  cursor:pointer!important; z-index:850!important;
+  box-shadow:0 4px 14px rgba(26,107,74,.3)!important;
+  transition:all .3s ease!important; backdrop-filter:blur(8px)!important;
+}
+#go-top-left {
+  position:fixed!important; bottom:44px!important; left:28px!important;
+  width:42px!important; height:42px!important; border-radius:50%!important;
+  background:var(--surface)!important; border:2px solid var(--accent)!important;
+  color:var(--accent)!important; display:flex!important;
+  align-items:center!important; justify-content:center!important;
+  cursor:pointer!important; z-index:850!important;
+  box-shadow:0 4px 14px rgba(26,107,74,.3)!important;
+  transition:all .3s ease!important; backdrop-filter:blur(8px)!important;
+  opacity:0!important; pointer-events:none!important;
+}
+#scroll-down-btn:hover, #copy-link-btn:hover, #go-top-left:hover {
+  background:var(--accent)!important; color:#fff!important;
+  transform:translateY(-3px)!important;
+}
+
+/* Droite condensés */
+#back-to-top      {bottom:24px!important;  right:24px!important;}
+#theme-toggle     {bottom:24px!important;  right:72px!important;}
+#share-btn        {bottom:72px!important;  right:24px!important;}
+#read-mode-btn    {bottom:72px!important;  right:72px!important;}
+#surprise-btn     {bottom:120px!important; right:24px!important;}
+#presentation-btn {bottom:120px!important; right:72px!important;}
+#pdf-btn          {bottom:168px!important; right:24px!important;}
+#recommend-btn    {bottom:168px!important; right:72px!important;}
+#game-start-btn   {display:none!important;}
+#visitor-counter  {display:none!important;}
+#site-timer       {display:none!important;}
