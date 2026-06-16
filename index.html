@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio de Mariane Thiam — Géomatique & Développement Web" />
+  <meta name="description" content="Portfolio de Mariane Thiam — Étudiante en Géomatique & Développement Web. Découvrez mes projets, compétences et formations en cartographie, SIG et technologies web." />
   <meta name="author" content="Mariane Thiam" />
+  <meta property="og:title" content="Mariane Thiam — Géomatique &amp; Développement Web" />
+  <meta property="og:description" content="Portfolio de Mariane Thiam — Étudiante en L2 Géomatique. Projets, compétences et formations en cartographie, SIG et développement web." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://marianethiam64.github.io/portfolio" />
+  <meta property="og:image" content="./images/photo.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mariane Thiam — Géomatique &amp; Développement Web" />
+  <meta name="twitter:description" content="Portfolio de Mariane Thiam — Projets, compétences et formations en géomatique." />
   <title>Mariane Thiam — Géomatique &amp; Développement Web</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b4a'/><text y='.9em' font-size='65' x='10' font-family='sans-serif' font-weight='bold' fill='white'>MT</text></svg>" />
   <link rel="stylesheet" href="style.css?v=1775649716" />
   <style>
     @keyframes autoHide{99%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
     #loader:not(.hidden){animation:autoHide 0.4s ease 1.8s forwards}
-    #loader.hidden{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
     @keyframes blinkCursor{50%{opacity:0}}
     .typing-cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:2px;vertical-align:middle;animation:blinkCursor .8s step-end infinite}
     @keyframes floatParticle{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.5}90%{opacity:.2}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
@@ -24,10 +31,7 @@
     .social-link{transition:transform .3s ease}
     .social-link:hover{transform:translateY(-4px)}
     .reveal-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--delay,0s)}
-    .reveal-up.visible{opacity:1!important;transform:translateY(0)!important}
-    #hero .reveal-up{opacity:1!important;transform:translateY(0)!important}
     section .reveal-up,.formation-card,.timeline-item,.timeline-content,.contact-card{opacity:1!important;transform:none!important}
-    #timeline,#timeline *{opacity:1!important;transform:none!important;visibility:visible!important}
     @keyframes pulseDot{0%{transform:scale(1);opacity:.8}70%{transform:scale(2.2);opacity:0}100%{transform:scale(1);opacity:0}}
     .timeline-dot{position:relative}
     .timeline-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:pulseDot 2.5s ease-out infinite}
@@ -42,34 +46,21 @@
     .figure-3{animation:spinFig 15s linear infinite reverse}
     .figure-4{animation:bounceFig 5s ease-in-out 1s infinite}
     .figure-5{animation:spinFig 25s linear infinite}
-    @keyframes tech-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    .btn-secondary{background-color:var(--gold-light);color:var(--gold);border:1px solid var(--gold)}
+    .skip-link{position:absolute;top:-100px;left:8px;z-index:10000;padding:10px 20px;background:var(--accent);color:#fff;font-weight:700;border-radius:0 0 8px 8px;text-decoration:none;transition:top 0.2s}
+    .skip-link:focus{top:0;outline:3px solid var(--gold)}
     .btn-secondary:hover{background-color:var(--gold);color:#fff;transform:translateY(-2px)}
-    .form-actions{display:flex;gap:12px;align-items:center}
-    .btn-submit{flex:1;justify-content:center}
-    .btn-reset svg{width:15px;height:15px;transition:transform .4s ease}
-    .btn-reset:hover svg{transform:rotate(-180deg)}
-    /* ══ HERO LAYOUT ══ */
     #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 24px 40px;position:relative;overflow:hidden}
     .hero-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;min-height:80vh;max-width:1100px;width:100%;position:relative;z-index:1}
-    .hero-left{text-align:left}
     .hero-right{display:flex;flex-direction:column}
-    .hero-left .hero-badge{justify-content:flex-start}
     .hero-left .hero-avatar{margin:0 0 18px 0}
-    .hero-left .hero-title{align-items:flex-start}
     .hero-left .hero-desc{margin:0 0 16px 0;max-width:100%}
-    .hero-left .hero-social{justify-content:flex-start}
-    .hero-left .hero-cta{justify-content:flex-start}
-    /* ══ CITATION ══ */
     .hero-quote{position:relative;padding:16px 18px 16px 42px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;margin:0 0 18px 0;text-align:left}
     .quote-icon{position:absolute;top:14px;left:12px;width:18px;height:18px;color:var(--accent);opacity:0.5}
     .hero-quote-text{font-style:italic;color:var(--text-secondary);line-height:1.65;margin:0 0 6px;font-size:0.92rem}
     .hero-quote-author{font-size:0.72rem;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
-    /* ══ BANDE TECH ══ */
     .tech-band{width:100%;overflow:hidden;padding:10px 0;max-width:1100px;margin:20px auto 0;position:relative;z-index:1;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
     .tech-band-track{display:flex;gap:10px;width:max-content;animation:tech-scroll 28s linear infinite}
-    .tech-band-track:hover{animation-play-state:paused}
     .tech-pill{display:inline-flex;align-items:center;padding:5px 16px;background:var(--surface);border:1px solid var(--border);border-radius:50px;font-size:.78rem;font-weight:600;color:var(--accent);white-space:nowrap}
 
     @media(max-width:900px){
@@ -79,10 +70,12 @@
       .hero-left .hero-avatar{margin:0 auto 18px}
       .hero-left .hero-title{align-items:center}
     }
-    @media(max-width:480px){.form-actions{flex-direction:column}.btn-reset{width:100%;justify-content:center}}
   </style>
 </head>
 <body>
+
+  <!-- SKIP TO CONTENT -->
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
   <!-- LOADER -->
   <div id="loader" aria-hidden="true" role="presentation">
@@ -94,7 +87,7 @@
     </div>
   </div>
 
-  <!-- MESSAGE BIENVENUE -->
+  <!-- MESSAGE BIENVENUE (toast) -->
   <div id="welcome-message" class="welcome-message" aria-live="polite" role="status">
     <div class="welcome-content">
       <span class="welcome-icon" aria-hidden="true">👋</span>
@@ -123,8 +116,7 @@
         <li><a href="#langues"   class="nav-link" data-section="langues">Langues</a></li>
         <li><a href="#certifs"   class="nav-link" data-section="certifs">Réalisations</a></li>
         <li><a href="#interests" class="nav-link" data-section="interests">Intérêts</a></li>
-        <li><a href="#blog" class="nav-link" data-section="blog">Blog</a></li>
-        <li><a href="#temoignages" class="nav-link" data-section="temoignages">Avis</a></li>
+
         <li><a href="#outils"    class="nav-link" data-section="outils">Outils</a></li>
         <li><a href="#contact"   class="nav-link" data-section="contact">Contact</a></li>
       </ul>
@@ -145,8 +137,7 @@
           <li><a href="#langues"   class="mobile-link">Langues</a></li>
           <li><a href="#certifs"   class="mobile-link">Réalisations</a></li>
           <li><a href="#interests" class="mobile-link">Intérêts</a></li>
-          <li><a href="#blog" class="mobile-link">Blog</a></li>
-          <li><a href="#temoignages" class="mobile-link">Avis</a></li>
+
           <li><a href="#outils"    class="mobile-link">Outils</a></li>
           <li><a href="#contact"   class="mobile-link">Contact</a></li>
         </ul>
@@ -231,13 +222,13 @@
           <span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span>
           <span class="tech-pill">JavaScript</span><span class="tech-pill">QGIS</span>
           <span class="tech-pill">Python</span><span class="tech-pill">R Studio</span>
-          <span class="tech-pill">PostGIS</span><span class="tech-pill">Leaflet.js</span>
+          <span class="tech-pill">PostGIS</span>
           <span class="tech-pill">SQL</span><span class="tech-pill">ArcGIS</span>
           <span class="tech-pill">Git</span><span class="tech-pill">Télédétection</span>
           <span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span>
           <span class="tech-pill">JavaScript</span><span class="tech-pill">QGIS</span>
           <span class="tech-pill">Python</span><span class="tech-pill">R Studio</span>
-          <span class="tech-pill">PostGIS</span><span class="tech-pill">Leaflet.js</span>
+          <span class="tech-pill">PostGIS</span>
           <span class="tech-pill">SQL</span><span class="tech-pill">ArcGIS</span>
           <span class="tech-pill">Git</span><span class="tech-pill">Télédétection</span>
         </div>
@@ -289,8 +280,9 @@
         </header>
         <div class="about-content reveal-up">
           <div class="about-text">
-            <p>Étudiante en géomatique, je combine ma passion pour les cartes et les données spatiales avec les technologies web modernes.</p>
-            <p>De la visualisation de données géographiques à la création d'interfaces interactives, je m'efforce de rendre la complexité accessible et belle.</p>
+            <p>Étudiante en Licence 2 Géomatique à l'Université Iba Der Thiam de Thiès, je combine ma passion pour les cartes et les données spatiales avec les technologies web modernes.</p>
+            <p>De la visualisation de données géographiques à la création d'interfaces interactives, je m'efforce de rendre la complexité accessible et belle. Chaque projet est une opportunité de raconter une histoire du territoire.</p>
+            <p>Mon objectif est de contribuer au développement de l'Afrique à travers des outils numériques innovants, en rendant la donnée spatiale utile et compréhensible pour tous.</p>
           </div>
           <figure class="about-carousel" aria-label="Galerie photos">
             <div class="carousel-container" role="region">
@@ -298,7 +290,7 @@
                 <div style="text-align:center;color:#fff;padding:20px;">
                   <div style="font-size:3rem;margin-bottom:12px;">🗺️</div>
                   <div style="font-size:1.1rem;font-weight:700;color:#2ed186;">Cartographie & SIG</div>
-                  <div style="font-size:0.9rem;opacity:0.8;margin-top:6px;">QGIS · Leaflet.js · PostGIS · ArcGIS</div>
+                  <div style="font-size:0.9rem;opacity:0.8;margin-top:6px;">QGIS · PostGIS · ArcGIS</div>
                 </div>
                 <figcaption class="slide-caption">🗺️ Cartographie & SIG — Ma passion</figcaption>
               </div>
@@ -333,12 +325,49 @@
               <button class="indicator"        role="tab" aria-selected="false" data-slide="3"></button>
             </div>
           </figure>
+
           <div class="animated-figures" aria-hidden="true">
             <div class="figure figure-1"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="40" stroke="var(--accent)" stroke-width="2"/><path d="M30 50 L45 35 L70 40 L80 60 L50 80 Z" fill="var(--gold)" opacity="0.7"/></svg></div>
             <div class="figure figure-2"><svg viewBox="0 0 100 100" fill="none"><rect x="20" y="20" width="60" height="40" rx="5" stroke="var(--accent)" stroke-width="2"/><rect x="25" y="25" width="50" height="5" fill="var(--gold)"/></svg></div>
             <div class="figure figure-3"><svg viewBox="0 0 100 100" fill="none"><polygon points="50,10 90,90 10,90" stroke="var(--accent)" stroke-width="2"/><circle cx="50" cy="40" r="8" fill="var(--gold)" opacity="0.8"/></svg></div>
             <div class="figure figure-4"><svg viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="50" rx="40" ry="25" stroke="var(--accent)" stroke-width="2"/><path d="M20 50 Q50 20 80 50 Q50 80 20 50" stroke="var(--gold)" stroke-width="2"/></svg></div>
             <div class="figure figure-5"><svg viewBox="0 0 100 100" fill="none"><path d="M20 80 L40 20 L60 60 L80 30" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="20" r="3" fill="var(--gold)"/></svg></div>
+          </div>
+        </div>
+
+        <!-- Carte identité -->
+        <div class="about-identity reveal-up">
+          <div class="identity-row"><span class="identity-icon">📍</span><div><div class="identity-label">Localisation</div><div class="identity-value">Thiès, Sénégal</div></div></div>
+          <div class="identity-row"><span class="identity-icon">🎓</span><div><div class="identity-label">Université</div><div class="identity-value">Iba Der Thiam</div></div></div>
+          <div class="identity-row"><span class="identity-icon">🗣️</span><div><div class="identity-label">Langues</div><div class="identity-value">Français · Wolof</div></div></div>
+          <div class="identity-row"><span class="identity-icon">💡</span><div><div class="identity-label">Statut</div><div class="identity-value">L2 Géomatique</div></div></div>
+          <div class="identity-row"><span class="identity-icon">🎯</span><div><div class="identity-label">Objectif</div><div class="identity-value">Dev. Afrique</div></div></div>
+          <div class="identity-row"><span class="identity-icon">📧</span><div><div class="identity-label">Email</div><div class="identity-value">mariane...</div></div></div>
+        </div>
+
+        <!-- Citation personnelle -->
+        <div class="about-quote reveal-up">
+          <div class="about-quote-icon">"</div>
+          <p class="about-quote-text">La cartographie ne se limite pas à dessiner des cartes — c'est une manière de comprendre le monde, de révéler ses structures invisibles et d'imaginer un avenir meilleur pour l'Afrique.</p>
+          <span class="about-quote-author">— Mariane Thiam</span>
+        </div>
+
+        <!-- Timeline rapide -->
+        <div class="about-timeline reveal-up">
+          <div class="timeline-step active">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2022</div>
+            <div class="timeline-label">Bac S</div>
+          </div>
+          <div class="timeline-step active">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2023 — 2024</div>
+            <div class="timeline-label">L1 Géomatique</div>
+          </div>
+          <div class="timeline-step active">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2024 — 2025</div>
+            <div class="timeline-label">L2 Géomatique</div>
           </div>
         </div>
       </div>
@@ -626,203 +655,9 @@
       </div>
     </section>
 
-    <!-- ════ BLOG / VEILLE GÉOMATIQUE ════ -->
-    <section id="blog" aria-labelledby="blog-title">
-      <div class="section-container">
-        <header class="section-header reveal-up">
-          <span class="section-tag">Veille & Actualités</span>
-          <h2 class="section-title" id="blog-title">Blog & Veille Géomatique</h2>
-          <p class="section-desc">Articles et ressources sur la géomatique, le SIG et le développement numérique en Afrique.</p>
-        </header>
-        <div class="blog-grid reveal-up">
-          <article class="blog-card blog-card--featured">
-            <div class="blog-tag">🛰️ Télédétection</div>
-            <div class="blog-img" style="background:linear-gradient(135deg,#0d2818,#1a6b4a);">
-              <span style="font-size:3rem;">🛰️</span>
-            </div>
-            <div class="blog-body">
-              <div class="blog-date">📅 Mars 2025</div>
-              <h3 class="blog-title">L'apport de la télédétection pour l'agriculture au Sénégal</h3>
-              <p class="blog-desc">Comment les images satellites Sentinel-2 permettent de surveiller l'état des cultures et d'anticiper les sécheresses dans les régions agricoles du Sénégal.</p>
-              <div class="blog-meta">
-                <span class="blog-read">⏱️ 5 min de lecture</span>
-                <button type="button" class="blog-link blog-read-btn">Lire →</button>
-              </div>
-            </div>
-          </article>
-          <article class="blog-card">
-            <div class="blog-tag">🗺️ SIG</div>
-            <div class="blog-img" style="background:linear-gradient(135deg,#1a2744,#2d4a8a);">
-              <span style="font-size:3rem;">🗺️</span>
-            </div>
-            <div class="blog-body">
-              <div class="blog-date">📅 Février 2025</div>
-              <h3 class="blog-title">QGIS vs ArcGIS : quel outil choisir pour le contexte africain ?</h3>
-              <p class="blog-desc">Comparaison des deux principaux SIG du marché — accessibilité, fonctionnalités et adoption en Afrique de l'Ouest.</p>
-              <div class="blog-meta">
-                <span class="blog-read">⏱️ 4 min de lecture</span>
-                <button type="button" class="blog-link blog-read-btn">Lire →</button>
-              </div>
-            </div>
-          </article>
-          <article class="blog-card">
-            <div class="blog-tag">💻 Web SIG</div>
-            <div class="blog-img" style="background:linear-gradient(135deg,#2a1a44,#6b4aaa);">
-              <span style="font-size:3rem;">🌐</span>
-            </div>
-            <div class="blog-body">
-              <div class="blog-date">📅 Janvier 2025</div>
-              <h3 class="blog-title">Leaflet.js : créer une carte web interactive pour le Sénégal</h3>
-              <p class="blog-desc">Tutoriel pas-à-pas pour visualiser des données géospatiales sénégalaises avec Leaflet.js et GeoJSON.</p>
-              <div class="blog-meta">
-                <span class="blog-read">⏱️ 8 min de lecture</span>
-                <button type="button" class="blog-link blog-read-btn">Lire →</button>
-              </div>
-            </div>
-          </article>
-          <article class="blog-card">
-            <div class="blog-tag">📊 Data Science</div>
-            <div class="blog-img" style="background:linear-gradient(135deg,#1a3a20,#2d7a40);">
-              <span style="font-size:3rem;">📊</span>
-            </div>
-            <div class="blog-body">
-              <div class="blog-date">📅 Décembre 2024</div>
-              <h3 class="blog-title">Analyse de la qualité de l'air à Thiès avec R Studio</h3>
-              <p class="blog-desc">Retour d'expérience sur notre projet d'analyse statistique de 144 observations environnementales dans la région de Thiès.</p>
-              <div class="blog-meta">
-                <span class="blog-read">⏱️ 6 min de lecture</span>
-                <button type="button" class="blog-link blog-read-btn">Lire →</button>
-              </div>
-            </div>
-          </article>
-          <article class="blog-card">
-            <div class="blog-tag">🌍 Afrique</div>
-            <div class="blog-img" style="background:linear-gradient(135deg,#3a1a00,#8a4a00);">
-              <span style="font-size:3rem;">🌍</span>
-            </div>
-            <div class="blog-body">
-              <div class="blog-date">📅 Novembre 2024</div>
-              <h3 class="blog-title">La géomatique au service du développement territorial en Afrique</h3>
-              <p class="blog-desc">Exploration des usages innovants de la géomatique pour l'urbanisme, la gestion des ressources naturelles et l'agriculture en Afrique subsaharienne.</p>
-              <div class="blog-meta">
-                <span class="blog-read">⏱️ 7 min de lecture</span>
-                <button type="button" class="blog-link blog-read-btn">Lire →</button>
-              </div>
-            </div>
-          </article>
-          <article class="blog-card">
-            <div class="blog-tag">🐍 Python</div>
-            <div class="blog-img" style="background:linear-gradient(135deg,#1a1a2e,#4a4a8a);">
-              <span style="font-size:3rem;">🐍</span>
-            </div>
-            <div class="blog-body">
-              <div class="blog-date">📅 Octobre 2024</div>
-              <h3 class="blog-title">Python pour la géomatique : premiers pas avec GeoPandas</h3>
-              <p class="blog-desc">Introduction à GeoPandas pour lire, manipuler et visualiser des données géospatiales avec Python — exemples sur données sénégalaises.</p>
-              <div class="blog-meta">
-                <span class="blog-read">⏱️ 10 min de lecture</span>
-                <button type="button" class="blog-link blog-read-btn">Lire →</button>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- ════ TÉMOIGNAGES & COMMENTAIRES ════ -->
-    <section id="temoignages" aria-labelledby="temoignages-title">
-      <div class="section-container">
-        <header class="section-header reveal-up">
-          <span class="section-tag">Avis visiteurs</span>
-          <h2 class="section-title" id="temoignages-title">Témoignages & Commentaires</h2>
-          <p class="section-desc">Ce que pensent les visiteurs de mon portfolio et de mon travail.</p>
-        </header>
 
-        <!-- Témoignages fixes -->
-        <div class="temoignages-grid reveal-up" id="temoignages-grid">
-          <article class="temoignage-card temoignage-featured">
-            <div class="temoignage-quote">"</div>
-            <p class="temoignage-text">Un portfolio très professionnel et bien structuré. La combinaison géomatique et développement web est rare et impressionnante. Bravo Mariane !</p>
-            <div class="temoignage-author">
-              <div class="temoignage-avatar">P</div>
-              <div>
-                <div class="temoignage-name">Prof. Diallo</div>
-                <div class="temoignage-role">Enseignant — UFR Sciences de l'Ingénieur</div>
-              </div>
-              <div class="temoignage-stars">⭐⭐⭐⭐⭐</div>
-            </div>
-          </article>
-          <article class="temoignage-card">
-            <div class="temoignage-quote">"</div>
-            <p class="temoignage-text">Les projets SIG présentés montrent une vraie maîtrise des outils géospatiaux. La cartographie web avec Leaflet est particulièrement bien réalisée.</p>
-            <div class="temoignage-author">
-              <div class="temoignage-avatar">A</div>
-              <div>
-                <div class="temoignage-name">Amadou S.</div>
-                <div class="temoignage-role">Étudiant L2 Géomatique</div>
-              </div>
-              <div class="temoignage-stars">⭐⭐⭐⭐⭐</div>
-            </div>
-          </article>
-          <article class="temoignage-card">
-            <div class="temoignage-quote">"</div>
-            <p class="temoignage-text">Design moderne et animations fluides. Ce portfolio reflète parfaitement les compétences d'une future ingénieure géomaticienne. Très inspirant !</p>
-            <div class="temoignage-author">
-              <div class="temoignage-avatar">F</div>
-              <div>
-                <div class="temoignage-name">Fatou N.</div>
-                <div class="temoignage-role">Développeuse Web — Dakar</div>
-              </div>
-              <div class="temoignage-stars">⭐⭐⭐⭐⭐</div>
-            </div>
-          </article>
-        </div>
 
-        <!-- Formulaire commentaire visiteur -->
-        <div class="comment-form-wrap reveal-up" style="--delay:0.2s">
-          <h3 class="comment-form-title">💬 Laisser un commentaire</h3>
-          <p class="comment-form-sub">Partagez votre avis sur ce portfolio — votre commentaire apparaîtra ici !</p>
-
-          <div class="comment-form" id="comment-form">
-            <div class="comment-form-row">
-              <div class="form-group">
-                <label for="comment-name">Votre nom *</label>
-                <input type="text" id="comment-name" placeholder="Ex: Amadou Diallo" maxlength="50"/>
-              </div>
-              <div class="form-group">
-                <label for="comment-role">Votre rôle / ville</label>
-                <input type="text" id="comment-role" placeholder="Ex: Étudiant — Thiès" maxlength="60"/>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="comment-text">Votre commentaire *</label>
-              <textarea id="comment-text" rows="3" placeholder="Partagez votre avis sur le portfolio..." maxlength="300"></textarea>
-              <span id="comment-count" style="font-size:0.75rem;color:var(--text-muted);text-align:right;display:block;margin-top:3px;">0/300</span>
-            </div>
-            <!-- Étoiles -->
-            <div class="form-group">
-              <label>Note *</label>
-              <div class="comment-stars" id="comment-stars">
-                <button type="button" class="cstar" data-v="1">⭐</button>
-                <button type="button" class="cstar" data-v="2">⭐</button>
-                <button type="button" class="cstar" data-v="3">⭐</button>
-                <button type="button" class="cstar" data-v="4">⭐</button>
-                <button type="button" class="cstar" data-v="5">⭐</button>
-                <span id="cstar-label" style="font-size:0.82rem;color:var(--text-muted);margin-left:8px;"></span>
-              </div>
-            </div>
-            <button type="button" class="btn btn-primary" id="comment-submit" style="width:100%;justify-content:center;">
-              <span>Publier mon commentaire</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
-            </button>
-
-          <!-- Commentaires des visiteurs -->
-          <div id="visitor-comments" style="margin-top:28px;display:flex;flex-direction:column;gap:14px;"></div>
-          </div><!-- fin #comment-form -->
-        </div><!-- fin .comment-form-wrap -->
-
-      </div>
-    </section>
 
     <!-- ════ OUTILS & LOGICIELS ════ -->
     <section id="outils" aria-labelledby="outils-title">
@@ -840,8 +675,9 @@
               <div class="outil-card"><div class="outil-icon">🟢</div><div class="outil-name">QGIS</div><div class="outil-level">Avancé</div></div>
               <div class="outil-card"><div class="outil-icon">🔵</div><div class="outil-name">ArcGIS</div><div class="outil-level">Intermédiaire</div></div>
               <div class="outil-card"><div class="outil-icon">🟤</div><div class="outil-name">PostGIS</div><div class="outil-level">Débutant</div></div>
-              <div class="outil-card"><div class="outil-icon">🟩</div><div class="outil-name">Leaflet.js</div><div class="outil-level">Intermédiaire</div></div>
               <div class="outil-card"><div class="outil-icon">🛰️</div><div class="outil-name">Google Earth</div><div class="outil-level">Avancé</div></div>
+              <div class="outil-card"><div class="outil-icon">📍</div><div class="outil-name">GeoDa</div><div class="outil-level">Débutant</div></div>
+              <div class="outil-card"><div class="outil-icon">🗺️</div><div class="outil-name">Philcarto</div><div class="outil-level">Débutant</div></div>
             </div>
           </div>
 
@@ -861,7 +697,7 @@
             <div class="outils-row">
               <div class="outil-card"><div class="outil-icon">📘</div><div class="outil-name">R Studio</div><div class="outil-level">Intermédiaire</div></div>
               <div class="outil-card"><div class="outil-icon">🐍</div><div class="outil-name">Python</div><div class="outil-level">Intermédiaire</div></div>
-              <div class="outil-card"><div class="outil-icon">🐼</div><div class="outil-name">Pandas</div><div class="outil-level">Débutant</div></div>
+              <div class="outil-card"><div class="outil-icon">📊</div><div class="outil-name">Excel</div><div class="outil-level">Intermédiaire</div></div>
               <div class="outil-card"><div class="outil-icon">🗄️</div><div class="outil-name">SQL</div><div class="outil-level">Intermédiaire</div></div>
               <div class="outil-card"><div class="outil-icon">📊</div><div class="outil-name">ggplot2</div><div class="outil-level">Intermédiaire</div></div>
             </div>
@@ -870,8 +706,6 @@
           <div class="outil-category">
             <div class="outil-cat-title">🎨 Design &amp; Autres</div>
             <div class="outils-row">
-              <div class="outil-card"><div class="outil-icon">🎨</div><div class="outil-name">Figma</div><div class="outil-level">Intermédiaire</div></div>
-              <div class="outil-card"><div class="outil-icon">🐧</div><div class="outil-name">Linux</div><div class="outil-level">Débutant</div></div>
               <div class="outil-card"><div class="outil-icon">🔑</div><div class="outil-name">PostgreSQL</div><div class="outil-level">Débutant</div></div>
               <div class="outil-card"><div class="outil-icon">🌐</div><div class="outil-name">Google Workspace</div><div class="outil-level">Avancé</div></div>
               <div class="outil-card"><div class="outil-icon">📡</div><div class="outil-name">Sentinel Hub</div><div class="outil-level">Débutant</div></div>
@@ -996,18 +830,7 @@
       </div>
     </section>
 
-    <!-- ════ STATISTIQUES ════ -->
-    <section id="stats" aria-labelledby="stats-title">
-      <h2 id="stats-title" class="sr-only">Statistiques</h2>
-      <div class="section-container">
-        <div class="stats-grid reveal-up" role="list">
-          <div class="stat-card" role="listitem"><span class="stat-number" data-target="8">0</span><span class="stat-label">Projets réalisés</span></div>
-          <div class="stat-card" role="listitem"><span class="stat-number" data-target="12">0</span><span class="stat-label">Technologies maîtrisées</span></div>
-          <div class="stat-card" role="listitem"><span class="stat-number" data-target="3">0</span><span class="stat-label">Domaines d'expertise</span></div>
-          <div class="stat-card" role="listitem"><span class="stat-number" data-target="100">0</span><span class="stat-label">% Passionnée</span></div>
-        </div>
-      </div>
-    </section>
+
 
   </main>
 
@@ -1038,27 +861,6 @@
     </div>
   </div>
 
-  <!-- MODALE SURPRISE -->
-  <div id="surprise-modal" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="surprise-content">
-      <button id="surprise-close" aria-label="Fermer">&#x2715;</button>
-      <div class="surprise-icon">&#x1F381;</div>
-      <h2 class="surprise-title">Merci de visiter mon portfolio !</h2>
-      <p class="surprise-text">Je suis <strong>Mariane Thiam</strong>, étudiante passionnée en Géomatique.<br/>Mon rêve : contribuer au développement du territoire africain<br/>grâce aux outils numériques et géospatiaux. &#x1F1F8;&#x1F1F3;</p>
-      <div class="surprise-tags">
-        <span>&#x1F5FA;&#xFE0F; Cartographie</span>
-        <span>&#x1F4BB; Dev Web</span>
-        <span>&#x1F4CA; Data Science</span>
-        <span>&#x1F30D; Géomatique</span>
-      </div>
-      <button id="surprise-ok" class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center;">Super !</button>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div id="share-toast" aria-live="polite" role="status">&#x2705; Lien copié !</div>
-
-  <!-- BOUTONS FLOTTANTS DROITE -->
   <button id="back-to-top" aria-label="Retour en haut">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
@@ -1069,42 +871,8 @@
   <button id="share-btn" aria-label="Partager" title="Copier le lien">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
   </button>
-  <button id="surprise-btn" aria-label="Surprise" title="Surprise !">&#x1F381;</button>
 
-  <!-- ASSISTANT IA — CENTRE BAS -->
-  <div id="ai-assistant">
-    <div class="ai-bubble" id="ai-bubble">
-      <div class="ai-header">
-        <span class="ai-avatar">&#x1F916;</span>
-        <div>
-          <div class="ai-name">Assistant Mariane</div>
-          <div class="ai-status"><span class="ai-dot"></span>&nbsp;En ligne</div>
-        </div>
-        <button class="ai-close" id="ai-close">&#x2715;</button>
-      </div>
-      <div class="ai-messages" id="ai-messages">
-        <div class="ai-msg ai-msg--bot">
-          <span class="ai-msg-text">Bonjour ! Je suis l&#39;assistant de Mariane. Posez vos questions sur ses compétences, projets ou formation !</span>
-        </div>
-      </div>
-      <div class="ai-suggestions">
-        <button class="ai-chip" data-q="competences">&#x1F4A1; Compétences</button>
-        <button class="ai-chip" data-q="projets">&#x1F5FA; Projets</button>
-        <button class="ai-chip" data-q="contact">&#x1F4E7; Contact</button>
-        <button class="ai-chip" data-q="formation">&#x1F393; Formation</button>
-      </div>
-      <div class="ai-input-row">
-        <input type="text" id="ai-input" placeholder="Posez votre question..."/>
-        
-        <button id="ai-send">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
-        </button>
-      </div>
-    </div>
-    <button class="ai-toggle" id="ai-toggle" title="Assistant IA Mariane">
-      &#x1F916;<span class="ai-toggle-dot"></span>
-    </button>
-  </div>
+
 
 
   <script src="app.js"></script>

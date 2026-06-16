@@ -40,7 +40,8 @@ Portfolio statique personnel réalisé dans le cadre du cours **Technologie Web 
 
 ```
 Mariane_project/
-├── index.html
+├── wel.html              ← Page d'accueil (splash)
+├── index.html            ← Portfolio principal
 ├── style.css
 ├── app.js
 ├── cv.pdf
@@ -77,11 +78,9 @@ Mariane_project/
 ## 🚀 Lancer le projet
 
 ```bash
+# Ouvrir wel.html (page d'accueil splash) ou index.html directement
 # VS Code + Live Server (recommandé)
-# Clic droit sur index.html → "Open with Live Server"
-
-# Ou GitHub Pages
-git clone https://github.com/marianethiam64/portfolio.git
+# Clic droit sur wel.html → "Open with Live Server"
 ```
 
 ---

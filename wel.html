@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Bienvenue sur le portfolio de Mariane Thiam — Étudiante en Géomatique & Développement Web à l'Université Iba Der Thiam de Thiès." />
+  <meta name="author" content="Mariane Thiam" />
+  <meta property="og:title" content="Mariane Thiam — Géomatique &amp; Développement Web" />
+  <meta property="og:description" content="Bienvenue sur le portfolio de Mariane Thiam — L2 Géomatique, Université Iba Der Thiam de Thiès." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./images/photo.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mariane Thiam — Géomatique &amp; Développement Web" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b4a'/><text y='.9em' font-size='65' x='10' font-family='sans-serif' font-weight='bold' fill='white'>MT</text></svg>" />
   <title>Bienvenue — Mariane Thiam</title>
   <style>
     :root {
@@ -180,9 +189,11 @@
       padding:14px 30px; border-radius:50px;
       font-size:.98rem; font-weight:600;
       cursor:pointer; border:none;
-      transition:all .3s cubic-bezier(.34,1.56,.64,1);
       text-decoration:none; font-family:inherit;
+      transition:all .3s cubic-bezier(.34,1.56,.64,1);
     }
+    .skip-link{position:absolute;top:-100px;left:8px;z-index:10000;padding:10px 20px;background:var(--accent);color:#fff;font-weight:700;border-radius:0 0 8px 8px;text-decoration:none;transition:top .2s}
+    .skip-link:focus{top:0;outline:3px solid var(--gold)}
     .btn-primary { background:var(--accent); color:#fff; box-shadow:0 6px 20px rgba(26,107,74,.38); }
     .btn-primary:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(26,107,74,.48); }
     .btn-ghost { background:var(--surface); color:var(--text); border:1px solid var(--border); backdrop-filter:blur(8px); }
@@ -226,6 +237,54 @@
       100% { transform:translateY(-10vh) scale(1.1); opacity:0; }
     }
 
+    /* ★ CARTE HOVER GLOW */
+    .card::before {
+      content:''; position:absolute; inset:-1px; border-radius:33px;
+      background:linear-gradient(135deg,var(--accent),var(--gold),var(--accent));
+      opacity:0; transition:opacity .5s ease; z-index:-1;
+      mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      mask-composite:exclude;
+      -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor;
+      padding:2px;
+    }
+    .card:hover::before { opacity:.7; }
+    .card:hover { transform:translateY(-4px); box-shadow:0 40px 90px rgba(0,0,0,.18); }
+
+    /* ★ FORMES GÉOMÉTRIQUES FLOTTANTES */
+    .shape { position:fixed; border-radius:50%; pointer-events:none; z-index:0; opacity:.12; }
+    .shape-sq { border-radius:4px; }
+    @keyframes floatShape {
+      0%,100% { transform:translate(0,0) rotate(0deg); }
+      25% { transform:translate(40px,-30px) rotate(90deg); }
+      50% { transform:translate(-20px,-60px) rotate(180deg); }
+      75% { transform:translate(-50px,10px) rotate(270deg); }
+    }
+    @keyframes floatShape2 {
+      0%,100% { transform:translate(0,0) rotate(0deg) scale(1); }
+      33% { transform:translate(30px,40px) rotate(120deg) scale(1.1); }
+      66% { transform:translate(-40px,-20px) rotate(240deg) scale(.9); }
+    }
+
+    /* ★ TRANSITION OVERLAY */
+    #page-transition {
+      position:fixed; inset:0; z-index:99999;
+      background:var(--accent);
+      transform:scaleY(0); transform-origin:bottom;
+      transition:transform .6s cubic-bezier(.4,0,.2,1);
+      pointer-events:none;
+    }
+    #page-transition.active {
+      transform:scaleY(1); transform-origin:top;
+    }
+
+    /* ★ TYPEWRITER CURSOR */
+    .typing-cursor::after {
+      content:'|'; animation:blink 1s step-end infinite;
+      color:var(--accent); font-weight:300;
+    }
+    @keyframes blink { 50% { opacity:0; } }
+
     @media(max-width:520px){
       .card { padding:32px 22px 28px; }
       .name { font-size:2rem; }
@@ -239,12 +298,24 @@
 </head>
 <body>
 
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
   <div class="bg-orbs">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
   <div class="bg-grid"></div>
+
+  <!-- Transition overlay -->
+  <div id="page-transition"></div>
+
+  <!-- Formes géométriques flottantes -->
+  <div class="shape" style="width:80px;height:80px;border:3px solid var(--accent);background:none;top:12%;left:5%;animation:floatShape 18s ease-in-out infinite;"></div>
+  <div class="shape shape-sq" style="width:50px;height:50px;background:var(--gold);top:70%;left:3%;animation:floatShape2 14s ease-in-out infinite 1s;"></div>
+  <div class="shape" style="width:100px;height:100px;border:3px solid var(--accent);background:none;top:8%;right:3%;animation:floatShape 22s ease-in-out infinite 2s;opacity:.08;"></div>
+  <div class="shape shape-sq" style="width:40px;height:40px;background:var(--accent);bottom:15%;right:8%;animation:floatShape2 16s ease-in-out infinite 3s;"></div>
+  <div class="shape" style="width:60px;height:60px;border:3px solid var(--gold);background:none;top:60%;left:50%;animation:floatShape 20s ease-in-out infinite 4s;opacity:.10;"></div>
 
   <!-- Boutons UI -->
   <button class="theme-btn" id="themeBtn" aria-label="Changer le thème">
@@ -257,6 +328,7 @@
   </button>
 
   <!-- Carte principale -->
+  <main id="main-content">
   <div class="wrapper">
     <div class="card">
       <div class="corner corner-tl"></div>
@@ -279,7 +351,7 @@
 
       <p class="greeting" id="txt-greeting">Bienvenue sur mon portfolio</p>
       <h1 class="name">Mariane <span>Thiam</span></h1>
-      <p class="role" id="txt-role">Géomaticienne &amp; Développeuse Web</p>
+      <p class="role"><span id="txt-role"></span><span class="typing-cursor"></span></p>
       <p class="univ" id="txt-univ">L2 Géomatique · Université Iba Der Thiam de Thiès 🇸🇳</p>
 
       <!-- Mini stats -->
@@ -302,7 +374,7 @@
       <div class="divider" id="txt-divider">Accéder au portfolio</div>
 
       <p class="desc" id="txt-desc">
-        Je crée des <str ong>cartes interactives</strong>, des outils <strong>SIG</strong> et des interfaces web modernes
+        Je crée des <strong>cartes interactives</strong>, des outils <strong>SIG</strong> et des interfaces web modernes
         pour visualiser et analyser le territoire africain.
       </p>
 
@@ -328,7 +400,7 @@
       </div>
 
       <p class="card-footer" id="txt-footer">
-        © 2025 Mariane Thiam · Technologie Web 1 · L2 Géomatique
+        © <span id="footer-year">2025</span> Mariane Thiam · Technologie Web 1 · L2 Géomatique
       </p>
 
       <div class="scroll-hint">
@@ -337,18 +409,23 @@
       </div>
     </div>
   </div>
+  </main>
 
   <script>
-  // THÈME
-  var theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+  // ═══════════════════════════════════════════════════════
+  // 1. THÈME
+  // ═══════════════════════════════════════════════════════
+  var theme = (function(){try{return localStorage.getItem('theme');}catch(e){return null;}})() || (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
   document.documentElement.setAttribute('data-theme', theme);
   document.getElementById('themeBtn').addEventListener('click', function(){
     theme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    try{localStorage.setItem('theme', theme);}catch(e){}
   });
 
-  // TRADUCTIONS COMPLÈTES
+  // ═══════════════════════════════════════════════════════
+  // 2. TRADUCTIONS
+  // ═══════════════════════════════════════════════════════
   var texts = {
     fr: {
       badge:'Disponible pour collaboration', greeting:'Bienvenue sur mon portfolio',
@@ -357,7 +434,7 @@
       desc:'Je crée des <strong>cartes interactives</strong>, des outils <strong>SIG</strong> et des interfaces web modernes pour visualiser et analyser le territoire africain.',
       qrLabel:'📱 SCANNER POUR ENTRER', qrSub:'Ou cliquez sur le bouton ci-dessous',
       btnEnter:'Entrer dans le portfolio', btnGh:'Voir GitHub',
-      footer:'© 2025 Mariane Thiam · Technologie Web 1 · L2 Géomatique',
+      footer:`© ${new Date().getFullYear()} Mariane Thiam · Technologie Web 1 · L2 Géomatique`,
       stat1:'Projets', stat2:'Outils', stat3:'Domaines', stat4:'Passion',
       tele:'Télédétection', scroll:'Défiler', flag:'🇫🇷', langLabel:'FR'
     },
@@ -368,19 +445,18 @@
       desc:'I create <strong>interactive maps</strong>, <strong>GIS</strong> tools and modern web interfaces to visualize and analyze the African territory.',
       qrLabel:'📱 SCAN TO ENTER', qrSub:'Or click the button below',
       btnEnter:'Enter the portfolio', btnGh:'View GitHub',
-      footer:'© 2025 Mariane Thiam · Web Technology 1 · L2 Geomatics',
+      footer:`© ${new Date().getFullYear()} Mariane Thiam · Web Technology 1 · L2 Geomatics`,
       stat1:'Projects', stat2:'Tools', stat3:'Domains', stat4:'Passion',
       tele:'Remote Sensing', scroll:'Scroll', flag:'🇬🇧', langLabel:'EN'
     }
   };
 
-  var lang = localStorage.getItem('lang') || ((navigator.language||'fr').startsWith('fr') ? 'fr' : 'en');
+  var lang = (function(){try{return localStorage.getItem('lang');}catch(e){return null;}})() || ((navigator.language||'fr').startsWith('fr') ? 'fr' : 'en');
 
   function applyLang(l){
     var t = texts[l];
     document.getElementById('txt-badge').textContent    = t.badge;
     document.getElementById('txt-greeting').textContent = t.greeting;
-    document.getElementById('txt-role').textContent     = t.role;
     document.getElementById('txt-univ').textContent     = t.univ;
     document.getElementById('txt-divider').textContent  = t.divider;
     document.getElementById('txt-desc').innerHTML       = t.desc;
@@ -398,7 +474,9 @@
     document.getElementById('lang-flag').textContent    = t.flag;
     document.getElementById('lang-text').textContent    = t.langLabel;
     document.documentElement.lang = l;
-    localStorage.setItem('lang', l);
+    try{localStorage.setItem('lang', l);}catch(e){}
+    // Redémarrer le typewriter si la langue change
+    if (window.typewriterRunning) { startTypewriter(t.role); }
   }
 
   applyLang(lang);
@@ -408,15 +486,98 @@
     applyLang(lang);
   });
 
-  // PARTICULES
+  // ═══════════════════════════════════════════════════════
+  // 3. TYPEWRITER — machine à écrire
+  // ═══════════════════════════════════════════════════════
+  window.typewriterRunning = true;
+  function startTypewriter(text) {
+    var el = document.getElementById('txt-role');
+    if (!el) return;
+    el.textContent = '';
+    var i = 0;
+    window.typewriterRunning = true;
+    function type() {
+      if (!window.typewriterRunning) return;
+      if (i < text.length) {
+        el.textContent += text.charAt(i);
+        i++;
+        setTimeout(type, 40 + Math.random() * 30);
+      }
+    }
+    setTimeout(type, 600);
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 4. COMPTEURS ANIMÉS
+  // ═══════════════════════════════════════════════════════
+  function animateCounters() {
+    var counters = [
+      { el: document.querySelector('.mstat:nth-child(1) .mstat-num'), target: 8, suffix: '' },
+      { el: document.querySelector('.mstat:nth-child(2) .mstat-num'), target: 12, suffix: '' },
+      { el: document.querySelector('.mstat:nth-child(3) .mstat-num'), target: 3, suffix: '' },
+      { el: document.querySelector('.mstat:nth-child(4) .mstat-num'), target: 100, suffix: '%' }
+    ];
+    counters.forEach(function(c) {
+      if (!c.el) return;
+      var isPassion = c.target === 100;
+      if (isPassion) { c.el.textContent = '0%'; }
+      else { c.el.textContent = '0'; }
+      var start = 0;
+      var duration = 1800;
+      var step = Math.max(1, Math.floor(c.target / (duration / 16)));
+      function tick() {
+        start += step;
+        if (start >= c.target) {
+          c.el.textContent = c.target + c.suffix;
+          return;
+        }
+        c.el.textContent = start + c.suffix;
+        requestAnimationFrame(tick);
+      }
+      setTimeout(tick, 1200);
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // 5. TRANSITION PAGE — animation avant redirection
+  // ═══════════════════════════════════════════════════════
+  function goToPortfolio(e) {
+    e.preventDefault();
+    var overlay = document.getElementById('page-transition');
+    if (!overlay) { window.location.href = './index.html'; return; }
+    var card = document.querySelector('.card');
+    if (card) { card.style.transition = 'transform .5s ease, opacity .5s ease'; card.style.transform = 'scale(.92)'; card.style.opacity = '0'; }
+    document.querySelector('.scroll-hint').style.opacity = '0';
+    overlay.classList.add('active');
+    setTimeout(function() {
+      window.location.href = './index.html';
+    }, 700);
+  }
+
+  document.getElementById('btn-enter').addEventListener('click', goToPortfolio);
+
+  // ═══════════════════════════════════════════════════════
+  // 6. PARTICULES × 25 (plus que 14)
+  // ═══════════════════════════════════════════════════════
   var colors = ['#1a6b4a','#c9a84c','#22c55e','#2ed186'];
-  for(var i = 0; i < 14; i++){
+  for(var i = 0; i < 25; i++){
     var p = document.createElement('div');
     p.className = 'particle';
-    var size = Math.random()*6+3;
-    p.style.cssText = 'left:'+(Math.random()*100)+'vw;width:'+size+'px;height:'+size+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';--dur:'+(Math.random()*8+7)+'s;--del:'+(-Math.random()*10)+'s;opacity:.3;';
+    var size = Math.random()*7+2;
+    p.style.cssText = 'left:'+(Math.random()*100)+'vw;width:'+size+'px;height:'+size+'px;background:'+colors[Math.floor(Math.random()*colors.length)]+';--dur:'+(Math.random()*10+6)+'s;--del:'+(-Math.random()*12)+'s;opacity:.4;';
     document.body.appendChild(p);
   }
+
+  // ═══════════════════════════════════════════════════════
+  // 7. INIT — lancer les animations au chargement
+  // ═══════════════════════════════════════════════════════
+  document.addEventListener('DOMContentLoaded', function() {
+    var roleText = texts[lang].role;
+    startTypewriter(roleText);
+    animateCounters();
+    var fy = document.getElementById('footer-year');
+    if (fy) fy.textContent = new Date().getFullYear();
+  });
   </script>
-</body>
+</body> 
 </html>
