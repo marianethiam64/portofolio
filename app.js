@@ -1,42 +1,42 @@
 ﻿/**
- * app.js â€” Portfolio Mariane Thiam
+ * app.js  Portfolio Mariane Thiam
  * Auteur  : Mariane Thiam
- * Cours   : Technologie Web 1 â€” L2 GÃ©omatique
- * UniversitÃ© Iba Der Thiam de ThiÃ¨s
+ * Cours   : Technologie Web 1  L2 Géomatique
+ * Université Iba Der Thiam de Thiès
  */
 'use strict';
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   1. DONNÃ‰ES â€” PROJETS
+   1. DONNÉES  PROJETS
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 const projects = [
   { id:1,
-    title_fr:"MÃ©thodes de Collecte de DonnÃ©es",          title_en:"Data Collection Methods",
-    description_fr:"Ã‰tude approfondie des diffÃ©rentes mÃ©thodes de collecte de donnÃ©es gÃ©ographiques : enquÃªtes terrain, GPS, tÃ©lÃ©dÃ©tection et levÃ©s topographiques.",
+    title_fr:"Méthodes de Collecte de Données",          title_en:"Data Collection Methods",
+    description_fr:"Étude approfondie des différentes méthodes de collecte de données géographiques : enquêtes terrain, GPS, télédétection et levés topographiques.",
     description_en:"In-depth study of geographic data collection methods: field surveys, GPS, remote sensing and topographic surveys.",
     image:"./images/IM4.png",
     images:["./images/IM1.png","./images/IM3.png","./images/IM4.png"],
-    technologies:["MÃ©thodologie","GPS","EnquÃªtes","Terrain"],
+    technologies:["Méthodologie","GPS","Enquêtes","Terrain"],
     category:"data", link:"https://github.com/marianethiam64/methode-de-collecte-et-analyse-de-donn-s", document:null },
   { id:2,
-    title_fr:"QualitÃ© de l'air, bruit et microclimat Ã  ThiÃ¨s", title_en:"Air Quality, Noise & Microclimate in ThiÃ¨s",
-    description_fr:"Analyse statistique complÃ¨te sur 144 observations de capteurs environnementaux : nettoyage, dÃ©tection d'outliers, tests ChiÂ², Mann-Whitney, ANOVA/Kruskal-Wallis.",
+    title_fr:"Qualité de l'air, bruit et microclimat à Thiès", title_en:"Air Quality, Noise & Microclimate in Thiès",
+    description_fr:"Analyse statistique complète sur 144 observations de capteurs environnementaux : nettoyage, détection d'outliers, tests ChiÂ², Mann-Whitney, ANOVA/Kruskal-Wallis.",
     description_en:"Full statistical analysis on 144 environmental sensor observations: data cleaning, outlier detection, ChiÂ², Mann-Whitney, ANOVA/Kruskal-Wallis tests.",
     image:"https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=600&h=300&fit=crop",
     images:["./images/PH1.png","./images/PH2.png","./images/PH3.png","./images/PH4.png","./images/PH5.png","./images/PH6.png"],
     technologies:["R Studio","ggplot2","dplyr","corrplot","lubridate"],
     category:"data", link:"https://github.com/marianethiam64/Qualit-de-l-air-bruit-et-microclimat-Thi-s", document:null },
   { id:3,
-    title_fr:"ACP_Foncier_Thies",                          title_en:"PCA_Land_ThiÃ¨s",
-    description_fr:"Analyse en Composantes Principales sur des donnÃ©es fonciÃ¨res de ThiÃ¨s : prix au mÂ², attractivitÃ©, risques d'inondation, accessibilitÃ©.",
-    description_en:"Principal Component Analysis on ThiÃ¨s land data: price per mÂ², attractiveness, flood risk and accessibility.",
+    title_fr:"ACP_Foncier_Thies",                          title_en:"PCA_Land_Thiès",
+    description_fr:"Analyse en Composantes Principales sur des données foncières de Thiès : prix au mÂ², attractivité, risques d'inondation, accessibilité.",
+    description_en:"Principal Component Analysis on Thiès land data: price per mÂ², attractiveness, flood risk and accessibility.",
     image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=300&fit=crop",
     images:["./images/img1.png","./images/img2.png","./images/img3.png","./images/img4.png","./images/img5.png","./images/img6.png"],
     technologies:["R Studio","FactoMineR","factoextra","ggplot2","ACP"],
     category:"data", link:"https://github.com/marianethiam64/ACP_Foncier_Thies", document:null },
   { id:4,
-    title_fr:"Gestion des MatÃ©riels â€” UFR SI",             title_en:"Equipment Management â€” UFR SI",
-    description_fr:"Application Python orientÃ©e objet pour la gestion des Ã©quipements de l'UFR Sciences de l'IngÃ©nieur : inventaire, emprunts, maintenance.",
+    title_fr:"Gestion des Matériels  UFR SI",             title_en:"Equipment Management  UFR SI",
+    description_fr:"Application Python orientée objet pour la gestion des équipements de l'UFR Sciences de l'Ingénieur : inventaire, emprunts, maintenance.",
     description_en:"Object-oriented Python application for managing UFR Engineering Sciences equipment: inventory, loans, and maintenance tracking.",
     image:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600&h=300&fit=crop",
     images:["./images/T%201.png","./images/T%202.png","./images/T%203.png","./images/T%204.png"],
@@ -44,31 +44,31 @@ const projects = [
     category:"web", link:"https://github.com/marianethiam64/Gestion-des-Mat-riels-UFR-SI", document:null },
   { id:5,
     title_fr:"Cartographie Web Interactive",               title_en:"Interactive Web Mapping",
-    description_fr:"DÃ©veloppement d'une carte interactive avec Leaflet.js pour visualiser les infrastructures universitaires de ThiÃ¨s avec popups et lÃ©gende.",
-    description_en:"Development of an interactive map with Leaflet.js to visualize university infrastructure in ThiÃ¨s with popups and legend.",
+    description_fr:"Développement d'une carte interactive avec Leaflet.js pour visualiser les infrastructures universitaires de Thiès avec popups et légende.",
+    description_en:"Development of an interactive map with Leaflet.js to visualize university infrastructure in Thiès with popups and legend.",
     image:"https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&h=300&fit=crop",
     images:["./images/P1.png","./images/P2.png","./images/P3.png"],
     technologies:["HTML","CSS","JavaScript","Leaflet.js"],
     category:"sig", link:"https://github.com/marianethiam64/Cartographie-Web-Interactive", document:null },
   { id:6,
     title_fr:"Portfolio Personnel",                        title_en:"Personal Portfolio",
-    description_fr:"Ce portfolio interactif dÃ©veloppÃ© en HTML, CSS et JavaScript pur : mode sombre, animations avancÃ©es, systÃ¨me bilingue FR/EN.",
+    description_fr:"Ce portfolio interactif développé en HTML, CSS et JavaScript pur : mode sombre, animations avancées, système bilingue FR/EN.",
     description_en:"This interactive portfolio built with pure HTML, CSS and JavaScript: dark mode, advanced animations, FR/EN bilingual system.",
     image:"./images/B2.png",
     images:["./images/B1.png","./images/B2.png","./images/B3.png"],
     technologies:["HTML5","CSS3","JavaScript ES6+"],
     category:"web", link:"https://github.com/marianethiam64/portofolio", document:null },
   { id:7,
-    title_fr:"SIG â€” Occupation des Sols",                 title_en:"GIS â€” Land Cover Analysis",
-    description_fr:"Analyse de l'occupation des sols de la rÃ©gion de ThiÃ¨s par tÃ©lÃ©dÃ©tection et classification supervisÃ©e avec QGIS.",
-    description_en:"Land cover analysis of the ThiÃ¨s region using remote sensing and supervised classification with QGIS.",
+    title_fr:"SIG  Occupation des Sols",                 title_en:"GIS  Land Cover Analysis",
+    description_fr:"Analyse de l'occupation des sols de la région de Thiès par télédétection et classification supervisée avec QGIS.",
+    description_en:"Land cover analysis of the Thiès region using remote sensing and supervised classification with QGIS.",
     image:"./images/C2.png",
     images:["./images/C1.png","./images/C2.png","./images/C3.png"],
-    technologies:["QGIS","TÃ©lÃ©dÃ©tection","Classification","Raster"],
+    technologies:["QGIS","Télédétection","Classification","Raster"],
     category:"sig", link:"https://github.com/marianethiam64/SIG-Occupation-des-Sols", document:null },
   { id:8,
-    title_fr:"Base de DonnÃ©es Spatiales",                 title_en:"Spatial Database",
-    description_fr:"Conception et implÃ©mentation d'une base de donnÃ©es spatiale PostgreSQL/PostGIS pour la gestion des ressources en eau.",
+    title_fr:"Base de Données Spatiales",                 title_en:"Spatial Database",
+    description_fr:"Conception et implémentation d'une base de données spatiale PostgreSQL/PostGIS pour la gestion des ressources en eau.",
     description_en:"Design and implementation of a PostgreSQL/PostGIS spatial database for water resource management.",
     image:"./images/D1.png",
     images:["./images/D1.png","./images/D2.png","./images/D3.png"],
@@ -80,29 +80,29 @@ function projectTitle(p){ return (currentLang==='en' ? p.title_en : p.title_fr) 
 function projectDesc(p){ return (currentLang==='en' ? p.description_en : p.description_fr) || p.description_fr || ''; }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   2. COMPÃ‰TENCES
+   2. COMPÉTENCES
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 const skillsData = [
-  { category_fr:"DÃ©veloppement Web",     category_en:"Web Development", skills:[
-    {name:"HTML5",    level:90, label_fr:"AvancÃ©",        label_en:"Advanced"},
-    {name:"CSS3",     level:82, label_fr:"AvancÃ©",        label_en:"Advanced"},
-    {name:"JavaScript",level:75,label_fr:"IntermÃ©diaire", label_en:"Intermediate"},
-    {name:"Git / GitHub",level:68,label_fr:"IntermÃ©diaire",label_en:"Intermediate"}]},
-  { category_fr:"GÃ©omatique & SIG",      category_en:"Geomatics & GIS", skills:[
-    {name:"QGIS",     level:85, label_fr:"AvancÃ©",        label_en:"Advanced"},
-    {name:"ArcGIS",   level:65, label_fr:"IntermÃ©diaire", label_en:"Intermediate"},
-    {name:"GeoDa",    level:50, label_fr:"DÃ©butant",      label_en:"Beginner"},
-    {name:"Philcarto",level:45, label_fr:"DÃ©butant",      label_en:"Beginner"},
-    {name:"PostGIS",  level:55, label_fr:"DÃ©butant",      label_en:"Beginner"}]},
+  { category_fr:"Développement Web",     category_en:"Web Development", skills:[
+    {name:"HTML5",    level:90, label_fr:"Avancé",        label_en:"Advanced"},
+    {name:"CSS3",     level:82, label_fr:"Avancé",        label_en:"Advanced"},
+    {name:"JavaScript",level:75,label_fr:"Intermédiaire", label_en:"Intermediate"},
+    {name:"Git / GitHub",level:68,label_fr:"Intermédiaire",label_en:"Intermediate"}]},
+  { category_fr:"Géomatique & SIG",      category_en:"Geomatics & GIS", skills:[
+    {name:"QGIS",     level:85, label_fr:"Avancé",        label_en:"Advanced"},
+    {name:"ArcGIS",   level:65, label_fr:"Intermédiaire", label_en:"Intermediate"},
+    {name:"GeoDa",    level:50, label_fr:"Débutant",      label_en:"Beginner"},
+    {name:"Philcarto",level:45, label_fr:"Débutant",      label_en:"Beginner"},
+    {name:"PostGIS",  level:55, label_fr:"Débutant",      label_en:"Beginner"}]},
   { category_fr:"Langages & Data",       category_en:"Languages & Data", skills:[
-    {name:"Python",   level:70, label_fr:"IntermÃ©diaire", label_en:"Intermediate"},
-    {name:"SQL",      level:65, label_fr:"IntermÃ©diaire", label_en:"Intermediate"},
-    {name:"R",        level:45, label_fr:"DÃ©butant",      label_en:"Beginner"},
-    {name:"RStudio",  level:65, label_fr:"IntermÃ©diaire", label_en:"Intermediate"}]},
-  { category_fr:"Outils & MÃ©thodes",     category_en:"Tools & Methods", skills:[
-    {name:"VS Code",  level:88, label_fr:"AvancÃ©",        label_en:"Advanced"},
-    {name:"Excel",    level:60, label_fr:"IntermÃ©diaire", label_en:"Intermediate"},
-    {name:"Google Earth",level:78,label_fr:"AvancÃ©",     label_en:"Advanced"}]}
+    {name:"Python",   level:70, label_fr:"Intermédiaire", label_en:"Intermediate"},
+    {name:"SQL",      level:65, label_fr:"Intermédiaire", label_en:"Intermediate"},
+    {name:"R",        level:45, label_fr:"Débutant",      label_en:"Beginner"},
+    {name:"RStudio",  level:65, label_fr:"Intermédiaire", label_en:"Intermediate"}]},
+  { category_fr:"Outils & Méthodes",     category_en:"Tools & Methods", skills:[
+    {name:"VS Code",  level:88, label_fr:"Avancé",        label_en:"Advanced"},
+    {name:"Excel",    level:60, label_fr:"Intermédiaire", label_en:"Intermediate"},
+    {name:"Google Earth",level:78,label_fr:"Avancé",     label_en:"Advanced"}]}
 ];
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -110,73 +110,73 @@ const skillsData = [
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 const i18n = {
   fr: {
-    nav:{accueil:"Accueil",projets:"Projets",competences:"CompÃ©tences",about:"Ã€ propos",formation:"Formation",contact:"Contact"},
+    nav:{accueil:"Accueil",projets:"Projets",competences:"Compétences",about:"À propos",formation:"Formation",contact:"Contact"},
     hero:{badge:"Disponible pour collaboration",
-      dynamicTexts:["DÃ©veloppeuse Web & GÃ©omaticienne","Ã‰tudiante en L2 GÃ©omatique","PassionnÃ©e par la cartographie","CrÃ©atrice d'interfaces modernes"],
-      desc:"Ã‰tudiante en Licence 2 GÃ©omatique Ã  l'UniversitÃ© Iba Der Thiam de ThiÃ¨s.<br/>Je conÃ§ois des interfaces web modernes et des outils SIG pour visualiser<br/>et analyser le territoire.",
-      ctaProjets:"Voir mes projets",ctaContact:"Me contacter",downloadCv:"TÃ©lÃ©charger mon CV"},
-    projects:{title:"Mes Projets",desc:"Une sÃ©lection de travaux alliant cartographie, dÃ©veloppement web et analyse spatiale.",
+      dynamicTexts:["Développeuse Web & Géomaticienne","Étudiante en L2 Géomatique","Passionnée par la cartographie","Créatrice d'interfaces modernes"],
+      desc:"Étudiante en Licence 2 Géomatique à l'Université Iba Der Thiam de Thiès.<br/>Je conçois des interfaces web modernes et des outils SIG pour visualiser<br/>et analyser le territoire.",
+      ctaProjets:"Voir mes projets",ctaContact:"Me contacter",downloadCv:"Télécharger mon CV"},
+    projects:{title:"Mes Projets",desc:"Une sélection de travaux alliant cartographie, développement web et analyse spatiale.",
       filters:{all:"Tous",web:"Web",sig:"SIG",data:"Data"},
-      voirPlus:"Voir le projet",galerie:"Galerie",telecharger:"TÃ©lÃ©charger",imprimer:"Imprimer",
-      search:"Rechercher un projetâ€¦",noResult:"Aucun projet trouvÃ©"},
-    skills:{title:"CompÃ©tences",desc:"Des technologies web aux outils SIG, voici mon arsenal technique."},
-    about:{title:"Ã€ Propos",desc:"DÃ©couvrez ma passion pour la gÃ©omatique et le dÃ©veloppement web.",
-      text1:"Ã‰tudiante en gÃ©omatique, je combine ma passion pour les cartes et les donnÃ©es spatiales avec les technologies web modernes.",
-      text2:"De la visualisation de donnÃ©es gÃ©ographiques Ã  la crÃ©ation d'interfaces interactives, je m'efforce de rendre la complexitÃ© accessible et belle."},
-    contact:{title:"Me Contacter",desc:"Un projet, une question, une collaboration ? Ã‰crivez-moi.",
-      nameLabel:"Nom complet",namePlaceholder:"Votre nom et prÃ©nom",
+      voirPlus:"Voir le projet",galerie:"Galerie",telecharger:"Télécharger",imprimer:"Imprimer",
+      search:"Rechercher un projetâ€¦",noResult:"Aucun projet trouvé"},
+    skills:{title:"Compétences",desc:"Des technologies web aux outils SIG, voici mon arsenal technique."},
+    about:{title:"À Propos",desc:"Découvrez ma passion pour la géomatique et le développement web.",
+      text1:"Étudiante en géomatique, je combine ma passion pour les cartes et les données spatiales avec les technologies web modernes.",
+      text2:"De la visualisation de données géographiques à la création d'interfaces interactives, je m'efforce de rendre la complexité accessible et belle."},
+    contact:{title:"Me Contacter",desc:"Un projet, une question, une collaboration ? Écrivez-moi.",
+      nameLabel:"Nom complet",namePlaceholder:"Votre nom et prénom",
       emailLabel:"Adresse email",emailPlaceholder:"votre@email.com",
-      messageLabel:"Message",messagePlaceholder:"DÃ©crivez votre projet ou votre demandeâ€¦ (min. 20 caractÃ¨res)",
+      messageLabel:"Message",messagePlaceholder:"Décrivez votre projet ou votre demandeâ€¦ (min. 20 caractères)",
       submit:"Envoyer le message",successTitle:"Messagerie ouverte !",
-      successDesc:"Votre client mail s'ouvre avec le message prÃ©-rempli. Cliquez sur Envoyer dans votre messagerie pour finaliser l'envoi.",
-      charCount:"caractÃ¨res",
+      successDesc:"Votre client mail s'ouvre avec le message pré-rempli. Cliquez sur Envoyer dans votre messagerie pour finaliser l'envoi.",
+      charCount:"caractères",
       errors:{
-        nameEmpty:"Veuillez entrer votre nom.",nameShort:"Le nom doit avoir au moins 2 caractÃ¨res.",
-        nameLong:"Le nom ne peut pas dÃ©passer 60 caractÃ¨res.",emailEmpty:"Veuillez entrer votre adresse email.",
+        nameEmpty:"Veuillez entrer votre nom.",nameShort:"Le nom doit avoir au moins 2 caractères.",
+        nameLong:"Le nom ne peut pas dépasser 60 caractères.",emailEmpty:"Veuillez entrer votre adresse email.",
         emailInvalid:"Email invalide. Format attendu : nom@domaine.com",emailDomain:"Le domaine de l'email semble invalide.",
-        messageEmpty:"Veuillez Ã©crire un message.",messageTooShort:"Le message doit faire au moins 20 caractÃ¨res.",
-        messageTooLong:"Le message ne peut pas dÃ©passer 1000 caractÃ¨res."}},
-    footer:{desc:"DÃ©veloppeuse Web & GÃ©omaticienne",copy:"Tous droits rÃ©servÃ©s"},
-    gallery:{title:"Galerie â€” "},
-    welcome:"Bienvenue sur mon portfolio â€” GÃ©omatique & DÃ©veloppement Web !",
+        messageEmpty:"Veuillez écrire un message.",messageTooShort:"Le message doit faire au moins 20 caractères.",
+        messageTooLong:"Le message ne peut pas dépasser 1000 caractères."}},
+    footer:{desc:"Développeuse Web & Géomaticienne",copy:"Tous droits réservés"},
+    gallery:{title:"Galerie  "},
+    welcome:"Bienvenue sur mon portfolio  Géomatique & Développement Web !",
     sectionTags:{
-      projects:"RÃ©alisations", skills:"Savoir-faire", about:"Qui suis-je",
-      formation:"Ã‰ducation", timeline:"Ce qui me passionne", langues:"Communication",
+      projects:"Réalisations", skills:"Savoir-faire", about:"Qui suis-je",
+      formation:"Éducation", timeline:"Ce qui me passionne", langues:"Communication",
       certifs:"Parcours", interests:"Qui suis-je vraiment",
-      blog:"Veille & ActualitÃ©s", temoignages:"Avis visiteurs",
-      outils:"Arsenal technique", reseau:"Connexions & DisponibilitÃ©s",
+      blog:"Veille & Actualités", temoignages:"Avis visiteurs",
+      outils:"Arsenal technique", reseau:"Connexions & Disponibilités",
       contact:"Travaillons ensemble", stats:"Statistiques"
     },
     sectionTitles:{
-      projects:"Mes Projets", skills:"CompÃ©tences", about:"Ã€ Propos",
+      projects:"Mes Projets", skills:"Compétences", about:"À Propos",
       formation:"Formation", timeline:"Motivations", langues:"Langues",
-      certifs:"RÃ©alisations & Objectifs", interests:"Centres d'intÃ©rÃªt",
-      blog:"Blog & Veille GÃ©omatique", temoignages:"TÃ©moignages & Commentaires",
-      outils:"Outils & Logiciels", reseau:"RÃ©seau & CrÃ©neaux",
+      certifs:"Réalisations & Objectifs", interests:"Centres d'intérêt",
+      blog:"Blog & Veille Géomatique", temoignages:"Témoignages & Commentaires",
+      outils:"Outils & Logiciels", reseau:"Réseau & Créneaux",
       contact:"Me Contacter"
     },
     sectionDescs:{
-      projects:"Une sÃ©lection de travaux alliant cartographie, dÃ©veloppement web et analyse spatiale.",
+      projects:"Une sélection de travaux alliant cartographie, développement web et analyse spatiale.",
       skills:"Des technologies web aux outils SIG, voici mon arsenal technique.",
-      about:"DÃ©couvrez ma passion pour la gÃ©omatique et le dÃ©veloppement web.",
-      formation:"Mon parcours acadÃ©mique de la terminale Ã  l'universitÃ©.",
+      about:"Découvrez ma passion pour la géomatique et le développement web.",
+      formation:"Mon parcours académique de la terminale à l'université.",
       timeline:"Les valeurs et passions qui guident mon parcours.",
-      langues:"Les langues que je parle et leur niveau de maÃ®trise.",
-      certifs:"Mes accomplissements acadÃ©miques et mes objectifs professionnels.",
+      langues:"Les langues que je parle et leur niveau de maîtrise.",
+      certifs:"Mes accomplissements académiques et mes objectifs professionnels.",
       interests:"Ce qui me passionne en dehors des cours et des projets.",
-      blog:"Articles et ressources sur la gÃ©omatique, le SIG et le dÃ©veloppement numÃ©rique en Afrique.",
+      blog:"Articles et ressources sur la géomatique, le SIG et le développement numérique en Afrique.",
       temoignages:"Ce que pensent les visiteurs de mon portfolio et de mon travail.",
       outils:"Les outils que j'utilise au quotidien pour mes projets SIG, data et web.",
-      reseau:"Retrouvez-moi sur mes rÃ©seaux et proposez une collaboration selon mes disponibilitÃ©s.",
-      contact:"Un projet, une question, une collaboration ? Ã‰crivez-moi."
+      reseau:"Retrouvez-moi sur mes réseaux et proposez une collaboration selon mes disponibilités.",
+      contact:"Un projet, une question, une collaboration ? Écrivez-moi."
     },
-    toasts:{copied:"âœ… Lien copiÃ© !",printed:"ðŸ–¨ï¸ Impression lancÃ©e",readMode:"ðŸ“– Mode lecture activÃ©",normalMode:"ðŸ‘ï¸ Mode normal"}
+    toasts:{copied:"âœ… Lien copié !",printed:"ðŸ–¨ï¸ Impression lancée",readMode:"ðŸ“– Mode lecture activé",normalMode:"ðŸ‘ï¸ Mode normal"}
   },
   en: {
     nav:{accueil:"Home",projets:"Projects",competences:"Skills",about:"About",formation:"Education",contact:"Contact"},
     hero:{badge:"Available for collaboration",
       dynamicTexts:["Web Developer & Geomatics Specialist","L2 Geomatics Student","Passionate about cartography","Creator of modern interfaces"],
-      desc:"Student in 2nd year Geomatics at Iba Der Thiam University of ThiÃ¨s.<br/>I design modern web interfaces and GIS tools to visualize and analyze the territory.",
+      desc:"Student in 2nd year Geomatics at Iba Der Thiam University of Thiès.<br/>I design modern web interfaces and GIS tools to visualize and analyze the territory.",
       ctaProjets:"View my projects",ctaContact:"Contact me",downloadCv:"Download CV"},
     projects:{title:"My Projects",desc:"A selection of works combining cartography, web development and spatial analysis.",
       filters:{all:"All",web:"Web",sig:"GIS",data:"Data"},
@@ -200,8 +200,8 @@ const i18n = {
         messageEmpty:"Please write a message.",messageTooShort:"Message must be at least 20 characters.",
         messageTooLong:"Message cannot exceed 1000 characters."}},
     footer:{desc:"Web Developer & Geomatics Specialist",copy:"All rights reserved"},
-    gallery:{title:"Gallery â€” "},
-    welcome:"Welcome to my portfolio â€” Geomatics & Web Development!",
+    gallery:{title:"Gallery  "},
+    welcome:"Welcome to my portfolio  Geomatics & Web Development!",
     sectionTags:{
       projects:"Achievements", skills:"Know-how", about:"Who I am",
       formation:"Education", timeline:"What drives me", langues:"Communication",
@@ -238,7 +238,7 @@ const i18n = {
 };
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   4. Ã‰TAT & SÃ‰LECTEURS DOM
+   4. ÉTAT & SÉLECTEURS DOM
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 let loader,cursor,cursorTrail,navbar,hamburger,mobileMenu;
 let navLinks,mobileLinks,projectsGrid,filterBar,skillsContainer;
@@ -303,7 +303,7 @@ function showWelcomeMessage(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   7. CURSEUR PERSONNALISÃ‰
+   7. CURSEUR PERSONNALISÉ
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function onMouseMove(e){
   if(!cursor||!cursorTrail)return;
@@ -348,7 +348,7 @@ function toggleReadMode(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   11. SYSTÃˆME BILINGUE
+   11. SYSTÈME BILINGUE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function updateLanguage(){
   var L = i18n[currentLang];
@@ -374,7 +374,7 @@ function updateLanguage(){
     timeline:'timeline',langues:'langues'};
   if(L.sectionTitles){
     Object.keys(navExtra).forEach(function(id){
-      var navKey={reseau:'RÃ©seau',certifs:'RÃ©alisations',interests:'IntÃ©rÃªts',
+      var navKey={reseau:'Réseau',certifs:'Réalisations',interests:'Intérêts',
         blog:'Blog',temoignages:'Avis',outils:'Outils',
         timeline:'Motivations',langues:'Langues'};
       var enKey={reseau:'Network',certifs:'Achievements',interests:'Interests',
@@ -422,7 +422,7 @@ function updateLanguage(){
   set('.filter-btn[data-filter="sig"]',  L.projects.filters.sig);
   set('.filter-btn[data-filter="data"]', L.projects.filters.data);
 
-  /* â”€â”€ Ã€ PROPOS â”€â”€ */
+  /* â”€â”€ À PROPOS â”€â”€ */
   set('.about-text p:first-child', L.about.text1);
   set('.about-text p:last-child',  L.about.text2);
 
@@ -445,7 +445,7 @@ function updateLanguage(){
   /* â”€â”€ FOOTER â”€â”€ */
   set('.footer-brand p', (L.footer||{}).desc||'');
   set('.footer-copy',
-    '&copy; <time id="footer-year">'+new Date().getFullYear()+'</time> â€” Mariane Thiam Â· '+((L.footer||{}).copy||''),
+    '&copy; <time id="footer-year">'+new Date().getFullYear()+'</time>  Mariane Thiam Â· '+((L.footer||{}).copy||''),
     true);
 
   /* â”€â”€ LANG TOGGLE â”€â”€ */
@@ -457,7 +457,7 @@ function updateLanguage(){
 
   /* â”€â”€ SCROLL INDICATOR â”€â”€ */
   var scrollSpan=document.querySelector('.scroll-indicator span');
-  if(scrollSpan)scrollSpan.textContent=currentLang==='en'?'Scroll':'DÃ©filer';
+  if(scrollSpan)scrollSpan.textContent=currentLang==='en'?'Scroll':'Défiler';
 
   /* â”€â”€ FORMATION â”€â”€ */
   var formTitles=document.querySelectorAll('.formation-title');
@@ -468,9 +468,9 @@ function updateLanguage(){
     if(formTitles[0])formTitles[0].textContent='Scientific Baccalaureate (S Series)';
     if(formTitles[1])formTitles[1].textContent='Bachelor 1 Geomatics';
     if(formTitles[2])formTitles[2].textContent='Bachelor 2 Geomatics';
-    if(formSchools[0])formSchools[0].textContent='High School â€” ThiÃ¨s, Senegal';
-    if(formSchools[1])formSchools[1].textContent='Iba Der Thiam University â€” ThiÃ¨s';
-    if(formSchools[2])formSchools[2].textContent='Iba Der Thiam University â€” UFR Engineering Sciences';
+    if(formSchools[0])formSchools[0].textContent='High School  Thiès, Senegal';
+    if(formSchools[1])formSchools[1].textContent='Iba Der Thiam University  Thiès';
+    if(formSchools[2])formSchools[2].textContent='Iba Der Thiam University  UFR Engineering Sciences';
     if(formDescs[0])formDescs[0].textContent='Scientific baccalaureate specializing in mathematics and physical sciences.';
     if(formDescs[1])formDescs[1].textContent='Introduction to GIS, digital cartography, spatial databases and programming.';
     if(formDescs[2])formDescs[2].textContent='Spatial analysis, remote sensing, web development, advanced statistics and professional GIS tools.';
@@ -479,18 +479,18 @@ function updateLanguage(){
     var ftags=document.querySelectorAll('.formation-tags');
     if(ftags[2])ftags[2].innerHTML='<li class="formation-tag">Remote Sensing</li><li class="formation-tag">Spatial Analysis</li><li class="formation-tag">Web Dev</li><li class="formation-tag">R Studio</li><li class="formation-tag">Python</li>';
   } else {
-    if(formTitles[0])formTitles[0].textContent='BaccalaurÃ©at SÃ©rie S';
-    if(formTitles[1])formTitles[1].textContent='Licence 1 GÃ©omatique';
-    if(formTitles[2])formTitles[2].textContent='Licence 2 GÃ©omatique';
-    if(formSchools[0])formSchools[0].textContent='LycÃ©e â€” ThiÃ¨s, SÃ©nÃ©gal';
-    if(formSchools[1])formSchools[1].textContent='UniversitÃ© Iba Der Thiam â€” ThiÃ¨s';
-    if(formSchools[2])formSchools[2].textContent='UniversitÃ© Iba Der Thiam â€” UFR Sciences de l\'IngÃ©nieur';
-    if(formDescs[0])formDescs[0].textContent='BaccalaurÃ©at scientifique avec spÃ©cialitÃ© en mathÃ©matiques et sciences physiques.';
-    if(formDescs[1])formDescs[1].textContent='Introduction aux SIG, cartographie numÃ©rique, bases de donnÃ©es spatiales et initiation Ã  la programmation.';
-    if(formDescs[2])formDescs[2].textContent='Analyse spatiale, tÃ©lÃ©dÃ©tection, dÃ©veloppement web, statistiques avancÃ©es et outils SIG professionnels.';
+    if(formTitles[0])formTitles[0].textContent='Baccalauréat Série S';
+    if(formTitles[1])formTitles[1].textContent='Licence 1 Géomatique';
+    if(formTitles[2])formTitles[2].textContent='Licence 2 Géomatique';
+    if(formSchools[0])formSchools[0].textContent='Lycée  Thiès, Sénégal';
+    if(formSchools[1])formSchools[1].textContent='Université Iba Der Thiam  Thiès';
+    if(formSchools[2])formSchools[2].textContent='Université Iba Der Thiam  UFR Sciences de l\'Ingénieur';
+    if(formDescs[0])formDescs[0].textContent='Baccalauréat scientifique avec spécialité en mathématiques et sciences physiques.';
+    if(formDescs[1])formDescs[1].textContent='Introduction aux SIG, cartographie numérique, bases de données spatiales et initiation à la programmation.';
+    if(formDescs[2])formDescs[2].textContent='Analyse spatiale, télédétection, développement web, statistiques avancées et outils SIG professionnels.';
     if(formBadge)formBadge.textContent='En cours';
     var ftags=document.querySelectorAll('.formation-tags');
-    if(ftags[2])ftags[2].innerHTML='<li class="formation-tag">TÃ©lÃ©dÃ©tection</li><li class="formation-tag">Analyse spatiale</li><li class="formation-tag">DÃ©veloppement web</li><li class="formation-tag">R Studio</li><li class="formation-tag">Python</li>';
+    if(ftags[2])ftags[2].innerHTML='<li class="formation-tag">Télédétection</li><li class="formation-tag">Analyse spatiale</li><li class="formation-tag">Développement web</li><li class="formation-tag">R Studio</li><li class="formation-tag">Python</li>';
   }
 
   /* â”€â”€ LANGUES â”€â”€ */
@@ -498,12 +498,12 @@ function updateLanguage(){
   var langueLabels=document.querySelectorAll('.langue-label');
   if(currentLang==='en'){
     var niveauxEN=['Fluent','Intermediate','Native language','Basic'];
-    var labelsEN=['Language of instruction â€” Read, written, spoken','Technical & academic â€” Read, written','Daily communication â€” Spoken','Basic understanding â€” Spoken'];
+    var labelsEN=['Language of instruction  Read, written, spoken','Technical & academic  Read, written','Daily communication  Spoken','Basic understanding  Spoken'];
     langueNiveaux.forEach(function(el,i){if(niveauxEN[i])el.textContent=niveauxEN[i];});
     langueLabels.forEach(function(el,i){if(labelsEN[i])el.textContent=labelsEN[i];});
   } else {
-    var niveauxFR=['Courant','IntermÃ©diaire','Langue maternelle','Notions'];
-    var labelsFR=['Langue d\'enseignement â€” Lu, Ã©crit, parlÃ©','Technique & acadÃ©mique â€” Lu, Ã©crit','Communication quotidienne â€” ParlÃ©','ComprÃ©hension de base â€” ParlÃ©'];
+    var niveauxFR=['Courant','Intermédiaire','Langue maternelle','Notions'];
+    var labelsFR=['Langue d\'enseignement  Lu, écrit, parlé','Technique & académique  Lu, écrit','Communication quotidienne  Parlé','Compréhension de base  Parlé'];
     langueNiveaux.forEach(function(el,i){if(niveauxFR[i])el.textContent=niveauxFR[i];});
     langueLabels.forEach(function(el,i){if(labelsFR[i])el.textContent=labelsFR[i];});
   }
@@ -514,11 +514,11 @@ function updateLanguage(){
     var cbEN=['Validated','Validated','In progress','Goal','Goal','Goal'];
     certifBadges.forEach(function(el,i){if(cbEN[i])el.textContent=cbEN[i];});
   } else {
-    var cbFR=['ValidÃ©','ValidÃ©','En cours','Objectif','Objectif','Objectif'];
+    var cbFR=['Validé','Validé','En cours','Objectif','Objectif','Objectif'];
     certifBadges.forEach(function(el,i){if(cbFR[i])el.textContent=cbFR[i];});
   }
 
-  /* â”€â”€ INTÃ‰RÃŠTS â”€â”€ */
+  /* â”€â”€ INTÉRÊTS â”€â”€ */
   var interestTitles=document.querySelectorAll('.interest-title');
   var interestDescs=document.querySelectorAll('.interest-desc');
   if(currentLang==='en'){
@@ -534,14 +534,14 @@ function updateLanguage(){
     interestTitles.forEach(function(el,i){if(itEN[i])el.textContent=itEN[i];});
     interestDescs.forEach(function(el,i){if(idEN[i])el.textContent=idEN[i];});
   } else {
-    var itFR=['Cartographie','DÃ©veloppement Web','Data Science','DÃ©veloppement Africain','Recherche AcadÃ©mique','Collaboration'];
+    var itFR=['Cartographie','Développement Web','Data Science','Développement Africain','Recherche Académique','Collaboration'];
     var idFR=[
-      'Explorer le monde Ã  travers les cartes et comprendre les territoires grÃ¢ce aux donnÃ©es gÃ©ospatiales.',
-      'CrÃ©er des interfaces belles et fonctionnelles qui rendent les donnÃ©es accessibles Ã  tous.',
-      'Transformer des donnÃ©es brutes en visualisations claires pour aider Ã  la prise de dÃ©cision.',
-      'Contribuer au dÃ©veloppement territorial du SÃ©nÃ©gal et de l\'Afrique grÃ¢ce aux outils numÃ©riques.',
-      'Approfondir mes connaissances en gÃ©omatique, tÃ©lÃ©dÃ©tection et analyse spatiale.',
-      'Travailler en Ã©quipe sur des projets innovants qui ont un impact positif sur la sociÃ©tÃ©.'
+      'Explorer le monde à travers les cartes et comprendre les territoires grâce aux données géospatiales.',
+      'Créer des interfaces belles et fonctionnelles qui rendent les données accessibles à tous.',
+      'Transformer des données brutes en visualisations claires pour aider à la prise de décision.',
+      'Contribuer au développement territorial du Sénégal et de l\'Afrique grâce aux outils numériques.',
+      'Approfondir mes connaissances en géomatique, télédétection et analyse spatiale.',
+      'Travailler en équipe sur des projets innovants qui ont un impact positif sur la société.'
     ];
     interestTitles.forEach(function(el,i){if(itFR[i])el.textContent=itFR[i];});
     interestDescs.forEach(function(el,i){if(idFR[i])el.textContent=idFR[i];});
@@ -562,13 +562,13 @@ function updateLanguage(){
     motTitles.forEach(function(el,i){if(mtEN[i])el.textContent=mtEN[i];});
     motDescs.forEach(function(el,i){if(mdEN[i])el.textContent=mdEN[i];});
   } else {
-    var mtFR=['La cartographie comme langage universel','Rendre les donnÃ©es accessibles','L\'Afrique au cÅ“ur de mes projets','Alliance technologie & environnement','Objectif : IngÃ©nieure GÃ©omaticienne'];
+    var mtFR=['La cartographie comme langage universel','Rendre les données accessibles','L\'Afrique au cÅ“ur de mes projets','Alliance technologie & environnement','Objectif : Ingénieure Géomaticienne'];
     var mdFR=[
-      'Une carte parle Ã  tout le monde. Visualiser l\'espace est l\'une des faÃ§ons les plus puissantes de comprendre et d\'agir sur le monde.',
-      'Transformer des donnÃ©es complexes en interfaces claires et belles, pour que chacun comprende les enjeux du territoire.',
-      'Contribuer Ã  l\'amÃ©nagement et au dÃ©veloppement du territoire sÃ©nÃ©galais et africain Ã  travers les outils numÃ©riques et gÃ©ospatiaux.',
-      'La tÃ©lÃ©dÃ©tection, l\'analyse spatiale et la data science : des leviers puissants pour surveiller et protÃ©ger nos ressources naturelles.',
-      'Devenir une professionnelle qui allie cartographie, dÃ©veloppement web et intelligence des donnÃ©es pour un avenir plus juste et durable.'
+      'Une carte parle à tout le monde. Visualiser l\'espace est l\'une des façons les plus puissantes de comprendre et d\'agir sur le monde.',
+      'Transformer des données complexes en interfaces claires et belles, pour que chacun comprende les enjeux du territoire.',
+      'Contribuer à l\'aménagement et au développement du territoire sénégalais et africain à travers les outils numériques et géospatiaux.',
+      'La télédétection, l\'analyse spatiale et la data science : des leviers puissants pour surveiller et protéger nos ressources naturelles.',
+      'Devenir une professionnelle qui allie cartographie, développement web et intelligence des données pour un avenir plus juste et durable.'
     ];
     motTitles.forEach(function(el,i){if(mtFR[i])el.textContent=mtFR[i];});
     motDescs.forEach(function(el,i){if(mdFR[i])el.textContent=mdFR[i];});
@@ -580,11 +580,11 @@ function updateLanguage(){
   var aiWelcomeEl=document.querySelector('#ai-messages .ai-msg--bot .ai-msg-text');
   if(aiWelcomeEl)aiWelcomeEl.textContent=currentLang==='en'
     ?"Hello! I'm Mariane's assistant. Ask about her skills, projects or education!"
-    :"Bonjour ! Je suis l'assistant de Mariane. Posez vos questions sur ses compÃ©tences, projets ou formation !";
+    :"Bonjour ! Je suis l'assistant de Mariane. Posez vos questions sur ses compétences, projets ou formation !";
 
-  /* â”€â”€ TÃ‰MOIGNAGES â”€â”€ */
+  /* â”€â”€ TÉMOIGNAGES â”€â”€ */
   set('.comment-form-title', currentLang==='en'?'ðŸ’¬ Leave a comment':'ðŸ’¬ Laisser un commentaire');
-  set('.comment-form-sub', currentLang==='en'?'Share your opinion about this portfolio!':'Partagez votre avis sur ce portfolio â€” votre commentaire apparaÃ®tra ici !');
+  set('.comment-form-sub', currentLang==='en'?'Share your opinion about this portfolio!':'Partagez votre avis sur ce portfolio  votre commentaire apparaîtra ici !');
   var csBtn=document.getElementById('comment-submit');
   if(csBtn){var csSpan=csBtn.querySelector('span');if(csSpan)csSpan.textContent=currentLang==='en'?'Post my comment':'Publier mon commentaire';}
 
@@ -594,10 +594,10 @@ function updateLanguage(){
   /* â”€â”€ WELCOME MESSAGE â”€â”€ */
   var wt=document.getElementById('welcome-text');
   if(wt)wt.textContent=currentLang==='en'
-    ?'Welcome to my portfolio â€” Geomatics & Web Development!'
-    :'Bienvenue sur mon portfolio â€” GÃ©omatique & DÃ©veloppement Web !';
+    ?'Welcome to my portfolio  Geomatics & Web Development!'
+    :'Bienvenue sur mon portfolio  Géomatique & Développement Web !';
 
-  /* â”€â”€ RE-RENDU PROJETS & COMPÃ‰TENCES â”€â”€ */
+  /* â”€â”€ RE-RENDU PROJETS & COMPÉTENCES â”€â”€ */
   var af=filterBar&&filterBar.querySelector('.filter-btn.active') ?
     filterBar.querySelector('.filter-btn.active').dataset.filter : 'all';
   var sv=document.getElementById('project-search');
@@ -608,7 +608,7 @@ function updateLanguage(){
 function toggleLanguage(){currentLang=currentLang==='fr'?'en':'fr';try{localStorage.setItem('lang',currentLang);}catch(e){}updateLanguage();}
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   12. MACHINE Ã€ Ã‰CRIRE
+   12. MACHINE À ÉCRIRE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initDynamicText(){
   const el=document.getElementById('dynamic-text');if(!el)return;
@@ -647,7 +647,7 @@ function initSectionObserver(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   14. PROJETS â€” RENDU DYNAMIQUE â˜… AVEC RECHERCHE
+   14. PROJETS  RENDU DYNAMIQUE â˜… AVEC RECHERCHE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function getIllustration(id){
   const m={
@@ -721,7 +721,7 @@ function initProjectSearch(){
   });
 }
 
-// â˜… Boutons Imprimer par dÃ©lÃ©gation
+// â˜… Boutons Imprimer par délégation
 function initCardPrintButtons(){
   document.addEventListener('click',e=>{
     const btn=e.target.closest('.card-btn-print');if(!btn)return;
@@ -743,7 +743,7 @@ function initCardPrintButtons(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   15. COMPÃ‰TENCES
+   15. COMPÉTENCES
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function renderSkills(){
   if(!skillsContainer)return;
@@ -769,7 +769,7 @@ function renderSkills(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   16. FORMULAIRE â€” VALIDATION COMPLÃˆTE â˜…
+   16. FORMULAIRE  VALIDATION COMPLÈTE â˜…
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function isValidEmail(email){return /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(email.trim());}
 function hasValidDomain(email){const parts=email.trim().split('@');if(parts.length!==2)return false;const domain=parts[1];return domain.includes('.')&&domain.split('.').pop().length>=2;}
@@ -789,7 +789,7 @@ function validateField(fieldId){
 }
 function validateForm(){return validateField('contact-name')&&validateField('contact-email')&&validateField('contact-message');}
 
-// â˜… Compteur de caractÃ¨res
+// â˜… Compteur de caractères
 function initCharCounter(){
   const mf=document.getElementById('contact-message'),counter=document.getElementById('char-counter');
   if(!mf||!counter)return;
@@ -811,7 +811,7 @@ function handleFormSubmit(e){
   var subject = (document.getElementById('contact-subject')?.value||'Portfolio Contact');
   var mailtoBody = 'Bonjour Mariane,\n\n' + message + '\n\n---\nNom : ' + name + '\nEmail : ' + email;
   var mailtoLink = 'mailto:marianethiam64@gmail.com'
-    + '?subject=' + encodeURIComponent('[Portfolio] ' + subject + ' â€” ' + name)
+    + '?subject=' + encodeURIComponent('[Portfolio] ' + subject + '  ' + name)
     + '&body=' + encodeURIComponent(mailtoBody);
   window.location.href = mailtoLink;
   if(formSuccess)formSuccess.classList.add('visible');
@@ -890,7 +890,7 @@ function launchConfetti(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   26. POURCENTAGE COMPÃ‰TENCES
+   26. POURCENTAGE COMPÉTENCES
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initSkillPercent(){
   const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const bar=e.target,level=+bar.dataset.level,meta=bar.closest('.skill-item')?.querySelector('.skill-meta');if(!meta)return;let pct=meta.querySelector('.skill-percent');if(!pct){pct=document.createElement('span');pct.className='skill-percent';meta.appendChild(pct);}let cur=0;const timer=setInterval(()=>{cur+=level/50;if(cur>=level){cur=level;clearInterval(timer);}pct.textContent=Math.floor(cur)+'%';},20);obs.unobserve(bar);});},{threshold:0.3});
@@ -898,28 +898,28 @@ function initSkillPercent(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   27. WIDGETS HERO â€” CITATION TOURNANTE
+   27. WIDGETS HERO  CITATION TOURNANTE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initHeroWidgets(){
-  const quotes=["La gÃ©omatique, c'est l'art de lire la Terre.","Les cartes ne mentent pas â€” elles rÃ©vÃ¨lent ce que les mots ne peuvent pas dire.","Chaque donnÃ©e spatiale raconte une histoire du territoire.","Visualiser le monde pour mieux le comprendre et l'amÃ©liorer.","L'avenir de l'Afrique se construit aussi avec des outils numÃ©riques.","La cartographie est le langage universel de notre planÃ¨te."];
+  const quotes=["La géomatique, c'est l'art de lire la Terre.","Les cartes ne mentent pas  elles révèlent ce que les mots ne peuvent pas dire.","Chaque donnée spatiale raconte une histoire du territoire.","Visualiser le monde pour mieux le comprendre et l'améliorer.","L'avenir de l'Afrique se construit aussi avec des outils numériques.","La cartographie est le langage universel de notre planète."];
   let qi=0;const el=document.getElementById('rotating-quote');
   if(el){setInterval(()=>{el.style.opacity='0';setTimeout(()=>{qi=(qi+1)%quotes.length;el.textContent=quotes[qi];el.style.opacity='1';},500);},4000);}
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   28. â˜… PHOTO AVATAR â€” RECADRER EN HAUT
+   28. â˜… PHOTO AVATAR  RECADRER EN HAUT
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function fixAvatarPosition(){
   // Photo grande (hero-avatar-large)
   const imgLarge=document.querySelector('.avatar-inner-large img');
   if(imgLarge){imgLarge.style.objectFit='cover';imgLarge.style.objectPosition='top center';}
-  // Photo petite (hero-avatar classique si prÃ©sente)
+  // Photo petite (hero-avatar classique si présente)
   const imgSmall=document.querySelector('.avatar-inner img');
   if(imgSmall){imgSmall.style.objectFit='cover';imgSmall.style.objectPosition='top center';}
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   29. â˜… MODE LECTURE â€” bouton flottant
+   29. â˜… MODE LECTURE  bouton flottant
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function injectReadModeBtn(){
   if(document.getElementById('read-mode-btn'))return;
@@ -934,7 +934,7 @@ function injectReadModeBtn(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   30. â˜… BARRE DE RECHERCHE PROJETS â€” injecter dans le HTML
+   30. â˜… BARRE DE RECHERCHE PROJETS  injecter dans le HTML
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function injectProjectSearch(){
   if(document.getElementById('project-search'))return;
@@ -947,7 +947,7 @@ function injectProjectSearch(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   31. â˜… COMPTEUR DE CARACTÃˆRES â€” injecter dans le HTML
+   31. â˜… COMPTEUR DE CARACTÈRES  injecter dans le HTML
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function injectCharCounter(){
   if(document.getElementById('char-counter'))return;
@@ -977,7 +977,7 @@ function init(){
   renderProjects('all');
   renderSkills();
   injectProjectSearch();      // â˜… Barre recherche
-  injectCharCounter();        // â˜… Compteur caractÃ¨res
+  injectCharCounter();        // â˜… Compteur caractères
   injectReadModeBtn();        // â˜… Bouton mode lecture
   updateLanguage();
   initProjectFilters();
@@ -998,11 +998,11 @@ function init(){
   initLangueBars();
   initSkillPercent();
   initHeroWidgets();
-  fixAvatarPosition();        // â˜… Photo recadrÃ©e
+  fixAvatarPosition();        // â˜… Photo recadrée
   navLinks[0]?.classList.add('active');
   if(footerYear)footerYear.textContent=new Date().getFullYear();
 
-  // â˜… Nouvelles fonctionnalitÃ©s
+  // â˜… Nouvelles fonctionnalités
   initBackToTopPro();
   initCopyEmail();
   initCursorParticles();
@@ -1011,8 +1011,8 @@ function init(){
   enhanceContactForm();
 
 
-  // RÃ©initialiser compteur visiteurs si demandÃ©
-  // localStorage.removeItem('vc_count'); // DÃ©commenter pour remettre Ã  0
+  // Réinitialiser compteur visiteurs si demandé
+  // localStorage.removeItem('vc_count'); // Décommenter pour remettre à 0
 }
 
 document.addEventListener('DOMContentLoaded',init);
@@ -1064,8 +1064,8 @@ function initCopyEmail(){
     btn.innerHTML = `${email} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`;
     btn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(email); } catch(e) {}
-      showToast('ðŸ“‹ Email copiÃ© : ' + email);
-      btn.innerHTML = `âœ… CopiÃ© ! <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>`;
+      showToast('ðŸ“‹ Email copié : ' + email);
+      btn.innerHTML = `âœ… Copié ! <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>`;
       setTimeout(() => {
         btn.innerHTML = `${email} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`;
       }, 2000);
@@ -1075,7 +1075,7 @@ function initCopyEmail(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… MODE PRÃ‰SENTATION â€” DÃ‰FILEMENT AUTO SECTION PAR SECTION
+   â˜… MODE PRÉSENTATION  DÉFILEMENT AUTO SECTION PAR SECTION
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initPresentationMode(){
   let presentationOn = false;
@@ -1086,9 +1086,9 @@ function initPresentationMode(){
     if(document.getElementById('presentation-btn')) return;
     const btn = document.createElement('button');
     btn.id = 'presentation-btn';
-    btn.setAttribute('aria-label', 'Mode prÃ©sentation');
+    btn.setAttribute('aria-label', 'Mode présentation');
     btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('title', 'Mode prÃ©sentation automatique');
+    btn.setAttribute('title', 'Mode présentation automatique');
     btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <polygon points="5 3 19 12 5 21 5 3"/>
     </svg>`;
@@ -1102,25 +1102,25 @@ function initPresentationMode(){
     if(btn) btn.setAttribute('aria-pressed', String(presentationOn));
 
     if(presentationOn){
-      showToast('â–¶ï¸ Mode prÃ©sentation activÃ© â€” dÃ©filement auto', 'success', 3000);
+      showToast('â–¶ï¸ Mode présentation activé  défilement auto', 'success', 3000);
       let idx = 0;
-      // Aller Ã  la premiÃ¨re section
+      // Aller à la première section
       scrollToSection(idx);
       presentationTimer = setInterval(() => {
         idx++;
         if(idx >= sections.length){
-          // Fin â€” arrÃªter
+          // Fin  arrêter
           clearInterval(presentationTimer);
           presentationOn = false;
           if(btn) btn.setAttribute('aria-pressed', 'false');
-          showToast('â¹ï¸ PrÃ©sentation terminÃ©e');
+          showToast('â¹ï¸ Présentation terminée');
           return;
         }
         scrollToSection(idx);
       }, 5000); // 5 secondes par section
     } else {
       clearInterval(presentationTimer);
-      showToast('â¹ï¸ Mode prÃ©sentation arrÃªtÃ©');
+      showToast('â¹ï¸ Mode présentation arrêté');
     }
   }
 
@@ -1137,14 +1137,14 @@ function initPresentationMode(){
 
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… COMPTEUR DE VISITEURS SIMULÃ‰
+   â˜… COMPTEUR DE VISITEURS SIMULÉ
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initVisitorCounter(){
   const el = document.createElement('div');
   el.id = 'visitor-counter';
 
-  // GÃ©nÃ©rer un nombre simulÃ© rÃ©aliste (entre 1200 et 2500)
-  // Compteur repart de 0, s'incrÃ©mente Ã  chaque visite
+  // Générer un nombre simulé réaliste (entre 1200 et 2500)
+  // Compteur repart de 0, s'incrémente à chaque visite
   const stored = (function(){ try{return localStorage.getItem('vc_count');}catch(e){return null;} })();
   let count = stored ? parseInt(stored) + 1 : 1;
   try{localStorage.setItem('vc_count', count);}catch(e){}
@@ -1155,7 +1155,7 @@ function initVisitorCounter(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… TIMER TEMPS PASSÃ‰ SUR LE SITE
+   â˜… TIMER TEMPS PASSÉ SUR LE SITE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initSiteTimer(){
   const el = document.createElement('div');
@@ -1178,19 +1178,19 @@ function initSiteTimer(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… BOUTON TÃ‰LÃ‰CHARGER EN PDF
+   â˜… BOUTON TÉLÉCHARGER EN PDF
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initPdfBtn(){
   const btn = document.createElement('button');
   btn.id = 'pdf-btn';
-  btn.setAttribute('aria-label', 'TÃ©lÃ©charger en PDF');
-  btn.setAttribute('title', 'TÃ©lÃ©charger le portfolio en PDF');
+  btn.setAttribute('aria-label', 'Télécharger en PDF');
+  btn.setAttribute('title', 'Télécharger le portfolio en PDF');
   btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
     <path d="M14 2v6h6M9 13h6M9 17h6M9 9h1"/>
   </svg>`;
   btn.addEventListener('click', () => {
-    showToast('ðŸ–¨ï¸ GÃ©nÃ©ration du PDF en coursâ€¦', 'success', 2000);
+    showToast('ðŸ–¨ï¸ Génération du PDF en coursâ€¦', 'success', 2000);
     setTimeout(() => window.print(), 500);
   });
   document.body.appendChild(btn);
@@ -1204,7 +1204,7 @@ function initCursorParticles(){
   let lastX = 0, lastY = 0;
 
   document.addEventListener('mousemove', (e) => {
-    // CrÃ©er particule seulement si le curseur a bougÃ© assez
+    // Créer particule seulement si le curseur a bougé assez
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     if(Math.abs(dx) + Math.abs(dy) < 8) return;
@@ -1226,11 +1226,11 @@ function initCursorParticles(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… INDICATEUR SECTION ACTUELLE DANS NAVBAR (dÃ©jÃ  gÃ©rÃ© par .active)
-   + amÃ©lioration : point clignotant plus visible
+   â˜… INDICATEUR SECTION ACTUELLE DANS NAVBAR (déjà géré par .active)
+   + amélioration : point clignotant plus visible
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initNavIndicator(){
-  // DÃ©jÃ  gÃ©rÃ© par initSectionObserver + CSS .nav-link.active::after
+  // Déjà géré par initSectionObserver + CSS .nav-link.active::after
   // On ajoute juste un smooth scroll highlight
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
@@ -1242,7 +1242,7 @@ function initNavIndicator(){
 
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… BOUTONS FLOTTANTS PROFESSIONNELS SUPPLÃ‰MENTAIRES
+   â˜… BOUTONS FLOTTANTS PROFESSIONNELS SUPPLÉMENTAIRES
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function initExtraButtons(){
@@ -1251,7 +1251,7 @@ function initExtraButtons(){
   if(!document.getElementById('scroll-down-btn')){
     const btn = document.createElement('button');
     btn.id = 'scroll-down-btn';
-    btn.setAttribute('aria-label', 'DÃ©filer vers le bas');
+    btn.setAttribute('aria-label', 'Défiler vers le bas');
     btn.setAttribute('title', 'Section suivante');
     btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M6 9l6 6 6-6"/></svg>`;
     btn.style.cssText = `position:fixed;bottom:144px;left:28px;width:40px;height:40px;border-radius:50%;
@@ -1284,7 +1284,7 @@ function initExtraButtons(){
     btn.addEventListener('mouseleave', () => { btn.style.color=''; btn.style.borderColor=''; btn.style.transform=''; });
     btn.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(window.location.href); } catch(e){}
-      showToast('ðŸ”— Lien copiÃ© dans le presse-papier !');
+      showToast('ðŸ”— Lien copié dans le presse-papier !');
       btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M20 6L9 17l-5-5"/></svg>`;
       setTimeout(() => {
         btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>`;
@@ -1346,10 +1346,10 @@ function initExtraButtons(){
    Envoie une notification (ou son) quand quelqu'un visite
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initVisitorSignal(){
-  // Notification visuelle + sonore simulÃ©e
+  // Notification visuelle + sonore simulée
   const visits = parseInt((function(){try{return localStorage.getItem('vc_count');}catch(e){return null;}})() || '1');
 
-  // CrÃ©er une notification toast spÃ©ciale
+  // Créer une notification toast spéciale
   setTimeout(() => {
     const notif = document.createElement('div');
     notif.id = 'visitor-notif';
@@ -1366,7 +1366,7 @@ function initVisitorSignal(){
       <span style="font-size:1.5rem;">ðŸ‘‹</span>
       <div>
         <div style="font-weight:700;color:var(--accent);margin-bottom:2px;">Nouveau visiteur !</div>
-        <div style="color:var(--text-secondary);font-size:0.82rem;">Visite nÂ°<strong style="color:var(--accent)">${visits}</strong> â€” Bienvenue sur mon portfolio ðŸ‡¸ðŸ‡³</div>
+        <div style="color:var(--text-secondary);font-size:0.82rem;">Visite nÂ°<strong style="color:var(--accent)">${visits}</strong>  Bienvenue sur mon portfolio ðŸ‡¸ðŸ‡³</div>
       </div>
       <button onclick="this.parentElement.remove()" style="margin-left:auto;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;padding:2px;">âœ•</button>
     `;
@@ -1378,11 +1378,11 @@ function initVisitorSignal(){
     }, 5000);
   }, 2500);
 
-  // Son supprimÃ© â€” AudioContext nÃ©cessite un geste utilisateur
+  // Son supprimé  AudioContext nécessite un geste utilisateur
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… BADGE ONLINE â€” indique que la gÃ©omaticienne est en ligne
+   â˜… BADGE ONLINE  indique que la géomaticienne est en ligne
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initOnlineBadge(){
   const badge = document.createElement('div');
@@ -1427,7 +1427,7 @@ function initQuickSearch(){
 function initPushNotification(){
   if(!('Notification' in window)) return;
 
-  // Demander permission si pas encore accordÃ©e
+  // Demander permission si pas encore accordée
   if(Notification.permission === 'default'){
     setTimeout(() => {
       Notification.requestPermission().then(perm => {
@@ -1442,12 +1442,12 @@ function initPushNotification(){
 function sendVisitorNotif(){
   const visits = parseInt((function(){try{return localStorage.getItem('vc_count');}catch(e){return null;}})() || '1');
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Bonjour' : hour < 18 ? 'Bon aprÃ¨s-midi' : 'Bonsoir';
+  const greeting = hour < 12 ? 'Bonjour' : hour < 18 ? 'Bon après-midi' : 'Bonsoir';
   const country = Intl.DateTimeFormat().resolvedOptions().timeZone || 'monde';
 
   try {
     const notif = new Notification('ðŸ‡¸ðŸ‡³ Nouveau visiteur sur votre portfolio !', {
-      body: `${greeting} ! Visite nÂ°${visits} â€” fuseau : ${country}`,
+      body: `${greeting} ! Visite nÂ°${visits}  fuseau : ${country}`,
       icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%231a6b4a"/><text y=".9em" font-size="65" x="10" font-weight="bold" fill="white">MT</text></svg>',
       badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%231a6b4a"/></svg>',
       tag: 'visitor-notif',
@@ -1459,7 +1459,7 @@ function sendVisitorNotif(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… DÃ‰TECTION HEURE LOCALE â€” Bonjour/Bonsoir
+   â˜… DÉTECTION HEURE LOCALE  Bonjour/Bonsoir
    Modifie le badge hero selon l'heure
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initTimeGreeting(){
@@ -1469,7 +1469,7 @@ function initTimeGreeting(){
   if(hour >= 5 && hour < 12){
     greeting = 'Bonjour'; emoji = 'ðŸŒ…';
   } else if(hour >= 12 && hour < 17){
-    greeting = 'Bon aprÃ¨s-midi'; emoji = 'â˜€ï¸';
+    greeting = 'Bon après-midi'; emoji = 'â˜€ï¸';
   } else if(hour >= 17 && hour < 21){
     greeting = 'Bonsoir'; emoji = 'ðŸŒ†';
   } else {
@@ -1484,7 +1484,7 @@ function initTimeGreeting(){
       display:block; font-size:0.78rem; color:var(--text-muted);
       margin-top:8px; font-style:italic;
     `;
-    greetEl.textContent = `${emoji} ${greeting} â€” Il est ${String(hour).padStart(2,'0')}h${String(new Date().getMinutes()).padStart(2,'0')} Ã  ThiÃ¨s`;
+    greetEl.textContent = `${emoji} ${greeting}  Il est ${String(hour).padStart(2,'0')}h${String(new Date().getMinutes()).padStart(2,'0')} à Thiès`;
     badge.insertAdjacentElement('afterend', greetEl);
   }
 
@@ -1495,7 +1495,7 @@ function initTimeGreeting(){
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… CARTE MONDE VISITEURS (via ipapi.co â€” gratuit)
+   â˜… CARTE MONDE VISITEURS (via ipapi.co  gratuit)
    Affiche pays et drapeau du visiteur
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initVisitorMap(){
@@ -1508,7 +1508,7 @@ function initVisitorMap(){
         ? String.fromCodePoint(...[...data.country_code].map(c => 0x1F1E6 + c.charCodeAt(0) - 65))
         : 'ðŸŒ';
 
-      // Mettre Ã  jour le compteur visiteurs
+      // Mettre à jour le compteur visiteurs
       const vc = document.getElementById('visitor-counter');
       if(vc){
         const num = vc.querySelector('.vc-num');
@@ -1531,10 +1531,10 @@ function initVisitorMap(){
         display:flex; align-items:center; gap:6px;
         box-shadow:var(--shadow-sm);
       `;
-      mapBadge.innerHTML = `<span style="font-size:1rem;">${flag}</span> <span>Vous Ãªtes Ã  <strong style="color:var(--accent)">${city || country}</strong></span>`;
+      mapBadge.innerHTML = `<span style="font-size:1rem;">${flag}</span> <span>Vous êtes à <strong style="color:var(--accent)">${city || country}</strong></span>`;
       document.body.appendChild(mapBadge);
 
-      // DisparaÃ®t aprÃ¨s 8 secondes
+      // Disparaît après 8 secondes
       setTimeout(() => {
         mapBadge.style.opacity = '0';
         mapBadge.style.transition = 'opacity 0.5s';
@@ -1586,10 +1586,10 @@ function initRecommendBtn(){
         <div style="font-size:2.5rem;margin-bottom:12px;">â­</div>
         <h3 style="font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:8px;">Recommander ce portfolio</h3>
         <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:24px;">
-          Vous avez aimÃ© ce portfolio ? Partagez-le avec vos contacts !
+          Vous avez aimé ce portfolio ? Partagez-le avec vos contacts !
         </p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button onclick="navigator.clipboard.writeText(window.location.href);this.textContent='âœ… CopiÃ© !'" 
+          <button onclick="navigator.clipboard.writeText(window.location.href);this.textContent='âœ… Copié !'" 
             style="background:var(--accent);color:#fff;border:none;border-radius:50px;padding:10px 20px;font-weight:600;cursor:pointer;font-size:0.9rem;">
             ðŸ”— Copier le lien
           </button>
@@ -1598,7 +1598,7 @@ function initRecommendBtn(){
             style="background:#0077b5;color:#fff;border-radius:50px;padding:10px 20px;font-weight:600;font-size:0.9rem;text-decoration:none;">
             ðŸ’¼ LinkedIn
           </a>
-          <a href="https://wa.me/?text=DÃ©couvrez le portfolio de Mariane Thiam : "+encodeURIComponent(window.location.href)
+          <a href="https://wa.me/?text=Découvrez le portfolio de Mariane Thiam : "+encodeURIComponent(window.location.href)
             target="_blank"
             style="background:#25d366;color:#fff;border-radius:50px;padding:10px 20px;font-weight:600;font-size:0.9rem;text-decoration:none;">
             ðŸ“± WhatsApp
@@ -1639,11 +1639,11 @@ function initEmailNotification(){
 
   // console.log('Visiteur: ' + city + ', ' + country + ' - Visite nÂ°' + visits + ' - ' + time);
 
-      // Pour activer l'email rÃ©el: configurez EmailJS sur emailjs.com
-      // et dÃ©commentez le code dans le README
+      // Pour activer l'email réel: configurez EmailJS sur emailjs.com
+      // et décommentez le code dans le README
     })
     .catch(function(){
-      // toast visiteur dÃ©sactivÃ©
+      // toast visiteur désactivé
     });
 }
 
@@ -1702,7 +1702,7 @@ function enhanceContactForm(){
     form.insertBefore(subjectDiv, nameGroup);
   }
 
-  // Ã‰toiles de satisfaction
+  // Étoiles de satisfaction
   var msgEl = document.getElementById('contact-message');
   if(msgEl && !document.getElementById('star-rating')){
     var ratingDiv = document.createElement('div');
@@ -1717,7 +1717,7 @@ function enhanceContactForm(){
 
     var starsRow = document.createElement('div');
     starsRow.style.cssText = 'display:flex;gap:6px;align-items:center;';
-    var ratingLabels = ['','Pas convaincu','Correct','Bien','TrÃ¨s bien','Excellent !'];
+    var ratingLabels = ['','Pas convaincu','Correct','Bien','Très bien','Excellent !'];
     var ratingInfo = document.createElement('span');
     ratingInfo.style.cssText = 'font-size:0.82rem;color:var(--text-muted);margin-left:8px;';
     var hiddenRating = document.createElement('input');
@@ -1752,7 +1752,7 @@ function enhanceContactForm(){
 
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   â˜… CONFETTIS AUTOMATIQUES Ã€ L'OUVERTURE DU SITE
+   â˜… CONFETTIS AUTOMATIQUES À L'OUVERTURE DU SITE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function initOpeningConfetti(){
   // Ne lancer qu'une seule fois par session
@@ -1798,6 +1798,6 @@ function initOpeningConfetti(){
     // Toast de bienvenue festif
     showToast('ðŸŽ‰ Bienvenue sur le portfolio de Mariane Thiam ! ðŸ‡¸ðŸ‡³', 'success', 4000);
 
-  }, 1800); // AprÃ¨s le loader
+  }, 1800); // Après le loader
 }
 
