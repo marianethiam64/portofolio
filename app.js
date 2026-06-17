@@ -642,7 +642,7 @@ function initSectionObserver(){
     const id=visible[0].target.id;
     navLinks.forEach(l=>l.classList.toggle('active',l.dataset.section===id));
     mobileLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===`#${id}`));
-  },{threshold:Array.from({length:21},(_,i)=>i*0.05),rootMargin:'-30% 0px -60% 0px'});
+  },{threshold:Array.from({length:21},(_,i)=>i*0.05),rootMargin:'-10% 0px -10% 0px'});
   sections.forEach(s=>obs.observe(s));
 }
 
