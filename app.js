@@ -145,7 +145,7 @@ const i18n = {
       certifs:"Parcours", interests:"Qui suis-je vraiment",
       blog:"Veille & Actualités", temoignages:"Avis visiteurs",
       outils:"Arsenal technique", reseau:"Connexions & Disponibilités",
-      contact:"Travaillons ensemble", stats:"Statistiques"
+      contact:"Travaillons ensemble", map:"Géolocalisation", stats:"Statistiques"
     },
     sectionTitles:{
       projects:"Mes Projets", skills:"Compétences", about:"À Propos",
@@ -153,7 +153,7 @@ const i18n = {
       certifs:"Réalisations & Objectifs", interests:"Centres d'intérêt",
       blog:"Blog & Veille Géomatique", temoignages:"Témoignages & Commentaires",
       outils:"Outils & Logiciels", reseau:"Réseau & Créneaux",
-      contact:"Me Contacter"
+      map:"Carte Interactive", contact:"Me Contacter"
     },
     sectionDescs:{
       projects:"Une sélection de travaux alliant cartographie, développement web et analyse spatiale.",
@@ -168,9 +168,10 @@ const i18n = {
       temoignages:"Ce que pensent les visiteurs de mon portfolio et de mon travail.",
       outils:"Les outils que j'utilise au quotidien pour mes projets SIG, data et web.",
       reseau:"Retrouvez-moi sur mes réseaux et proposez une collaboration selon mes disponibilités.",
+      map:"Explorez les lieux clés de mon parcours à Thiès.",
       contact:"Un projet, une question, une collaboration ? Écrivez-moi."
     },
-    toasts:{copied:"âœ… Lien copié !",printed:"ðŸ–¨ï¸ Impression lancée",readMode:"ðŸ“– Mode lecture activé",normalMode:"ðŸ‘ï¸ Mode normal"}
+    toasts:{copied:"âœ… Lien copié !"}
   },
   en: {
     nav:{accueil:"Home",projets:"Projects",competences:"Skills",about:"About",formation:"Education",contact:"Contact"},
@@ -208,7 +209,7 @@ const i18n = {
       certifs:"Journey", interests:"Who I really am",
       blog:"News & Updates", temoignages:"Visitor reviews",
       outils:"Technical arsenal", reseau:"Connections & Availability",
-      contact:"Let's work together", stats:"Statistics"
+      contact:"Let's work together", map:"Geolocation", stats:"Statistics"
     },
     sectionTitles:{
       projects:"My Projects", skills:"Skills", about:"About",
@@ -216,7 +217,7 @@ const i18n = {
       certifs:"Achievements & Goals", interests:"Interests",
       blog:"Blog & Geomatics Watch", temoignages:"Testimonials & Comments",
       outils:"Tools & Software", reseau:"Network & Schedule",
-      contact:"Contact Me"
+      map:"Interactive Map", contact:"Contact Me"
     },
     sectionDescs:{
       projects:"A selection of works combining cartography, web development and spatial analysis.",
@@ -231,28 +232,26 @@ const i18n = {
       temoignages:"What visitors think about my portfolio and my work.",
       outils:"The tools I use daily for my GIS, data and web projects.",
       reseau:"Find me on my networks and propose a collaboration based on my availability.",
+      map:"Explore the key places of my journey in Thiès.",
       contact:"A project, a question, a collaboration? Write to me."
     },
-    toasts:{copied:"âœ… Link copied!",printed:"ðŸ–¨ï¸ Print launched",readMode:"ðŸ“– Reading mode on",normalMode:"ðŸ‘ï¸ Normal mode"}
+    toasts:{copied:"âœ… Link copied!"}
   }
 };
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    4. ÉTAT & SÉLECTEURS DOM
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-let loader,cursor,cursorTrail,navbar,hamburger,mobileMenu;
+let loader,navbar,hamburger,mobileMenu;
 let navLinks,mobileLinks,projectsGrid,filterBar,skillsContainer;
 let contactForm,submitBtn,formSuccess,backToTopBtn,themeToggleBtn;
 let footerYear,langToggleBtn;
 
 const browserLang = (navigator.language||'fr').startsWith('fr') ? 'fr' : 'en';
 let currentLang   = (function(){try{return localStorage.getItem('lang');}catch(e){return null;}})() || browserLang;
-let readModeOn    = false;
 
 function initSelectors(){
   loader=document.getElementById('loader');
-  cursor=document.getElementById('cursor');
-  cursorTrail=document.getElementById('cursor-trail');
   navbar=document.getElementById('navbar');
   hamburger=document.getElementById('hamburger');
   mobileMenu=document.getElementById('mobile-menu');
@@ -305,19 +304,6 @@ function showWelcomeMessage(){
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    7. CURSEUR PERSONNALISÉ
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function onMouseMove(e){
-  if(!cursor||!cursorTrail)return;
-  cursor.style.left=cursorTrail.style.left=e.clientX+'px';
-  cursor.style.top=cursorTrail.style.top=e.clientY+'px';
-}
-function initCursorHover(){
-  document.querySelectorAll('a,button,.project-card,.filter-btn,.social-link,input,textarea')
-    .forEach(el=>{
-      el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
-      el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
-    });
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    8. NAVBAR
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -339,14 +325,6 @@ function toggleTheme(){applyTheme(document.documentElement.getAttribute('data-th
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    10. MODE LECTURE â˜…
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function toggleReadMode(){
-  readModeOn=!readModeOn;
-  document.body.classList.toggle('read-mode',readModeOn);
-  const btn=document.getElementById('read-mode-btn');
-  if(btn)btn.setAttribute('aria-pressed',String(readModeOn));
-  showToast(i18n[currentLang].toasts[readModeOn?'readMode':'normalMode']);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    11. SYSTÈME BILINGUE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -369,15 +347,15 @@ function updateLanguage(){
   set('.nav-link[data-section="about"]',     L.nav.about);
   set('.nav-link[data-section="formation"]', L.nav.formation);
   set('.nav-link[data-section="contact"]',   L.nav.contact);
-  var navExtra={reseau:'reseau',certifs:'certifs',interests:'interests',
-    blog:'blog',temoignages:'temoignages',outils:'outils',
+  var navExtra={certifs:'certifs',interests:'interests',
+    outils:'outils',
     timeline:'timeline',langues:'langues'};
   if(L.sectionTitles){
     Object.keys(navExtra).forEach(function(id){
-      var navKey={reseau:'Réseau',certifs:'Réalisations',interests:'Intérêts',
+      var navKey={certifs:'Réalisations',interests:'Intérêts',
         blog:'Blog',temoignages:'Avis',outils:'Outils',
         timeline:'Motivations',langues:'Langues'};
-      var enKey={reseau:'Network',certifs:'Achievements',interests:'Interests',
+      var enKey={certifs:'Achievements',interests:'Interests',
         blog:'Blog',temoignages:'Reviews',outils:'Tools',
         timeline:'Motivations',langues:'Languages'};
       var val = currentLang==='fr' ? navKey[id] : enKey[id];
@@ -404,7 +382,7 @@ function updateLanguage(){
   var D = L.sectionDescs  || {};
   var G = L.sectionTags   || {};
   var allSections=['projects','skills','about','formation','timeline','langues',
-    'certifs','interests','blog','temoignages','outils','reseau','contact'];
+    'certifs','interests','blog','temoignages','outils','reseau','map','contact'];
   allSections.forEach(function(id){
     var sec=document.getElementById(id);
     if(!sec)return;
@@ -699,7 +677,7 @@ function renderProjects(filter='all', searchTerm=''){
   if(query)list=list.filter(p=>projectTitle(p).toLowerCase().includes(query)||projectDesc(p).toLowerCase().includes(query)||p.technologies.some(t=>t.toLowerCase().includes(query)));
   if(list.length===0){const msg=document.createElement('p');msg.className='projects-no-result';msg.textContent=i18n[currentLang].projects.noResult;projectsGrid.appendChild(msg);return;}
   list.forEach((p,i)=>{const c=createProjectCard(p);c.style.animationDelay=`${i*70}ms`;projectsGrid.appendChild(c);});
-  initScrollReveal();initCursorHover();
+  initScrollReveal();
 }
 
 function initProjectFilters(){
@@ -713,35 +691,7 @@ function initProjectFilters(){
 }
 
 // â˜… Recherche projets
-function initProjectSearch(){
-  const input=document.getElementById('project-search');if(!input)return;
-  input.addEventListener('input',()=>{
-    const af=filterBar?.querySelector('.filter-btn.active')?.dataset.filter||'all';
-    renderProjects(af,input.value);
-  });
-}
-
 // â˜… Boutons Imprimer par délégation
-function initCardPrintButtons(){
-  document.addEventListener('click',e=>{
-    const btn=e.target.closest('.card-btn-print');if(!btn)return;
-    const project=projects.find(p=>p.id===+btn.dataset.projectId);if(!project)return;
-    const win=window.open('','_blank');
-    win.document.write(`<html><head><title>${projectTitle(project)}</title>
-      <style>body{font-family:sans-serif;padding:32px;color:#111;max-width:700px;margin:auto}
-      h1{font-size:22px;color:#1a6b4a}p{line-height:1.7;color:#555}
-      .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-      .tag{background:#e8f5ef;color:#1a6b4a;padding:3px 12px;border-radius:20px;font-size:13px;font-weight:600}
-      img{max-width:100%;border-radius:8px;margin-top:16px}</style></head><body>
-      <h1>${projectTitle(project)}</h1><p>${projectDesc(project)}</p>
-      <div class="tags">${project.technologies.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      ${project.image?`<img src="${project.image}" alt="${projectTitle(project)}"/>`:''}
-      </body></html>`);
-    win.document.close();win.print();
-    showToast(i18n[currentLang].toasts.printed);
-  });
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    15. COMPÉTENCES
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
@@ -790,18 +740,6 @@ function validateField(fieldId){
 function validateForm(){return validateField('contact-name')&&validateField('contact-email')&&validateField('contact-message');}
 
 // â˜… Compteur de caractères
-function initCharCounter(){
-  const mf=document.getElementById('contact-message'),counter=document.getElementById('char-counter');
-  if(!mf||!counter)return;
-  function updateCounter(){
-    const len=mf.value.length;
-    counter.textContent=`${len}/1000 ${i18n[currentLang].contact.charCount}`;
-    counter.classList.toggle('char-counter--warn',len>800);
-    counter.classList.toggle('char-counter--danger',len>950);
-  }
-  mf.addEventListener('input',updateCounter);updateCounter();
-}
-
 function handleFormSubmit(e){
   e.preventDefault();
   if(!validateForm()){contactForm.querySelector('.invalid')?.focus();return;}
@@ -819,7 +757,6 @@ function handleFormSubmit(e){
   const counter=document.getElementById('char-counter');
   if(counter)counter.textContent=`0/1000 ${i18n[currentLang].contact.charCount}`;
   ['contact-name','contact-email','contact-message'].forEach(id=>{const f=document.getElementById(id);if(f){f.classList.remove('valid','invalid');f.removeAttribute('aria-invalid');}});
-  launchConfetti();
   setTimeout(()=>formSuccess?.classList.remove('visible'),6000);
 }
 
@@ -842,7 +779,6 @@ function initContactForm(){
       if(errEl)errEl.textContent='';
     });
   });
-  initCharCounter();
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -880,115 +816,81 @@ function initGalleryModal(){
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    25. CONFETTI
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function launchConfetti(){
-  const colors=['#1a6b4a','#c9a84c','#22c55e','#ffffff','#2ed186'];
-  for(let i=0;i<80;i++){
-    const el=document.createElement('div');
-    el.style.cssText=`position:fixed;top:-10px;left:${Math.random()*100}vw;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};pointer-events:none;z-index:99999;animation:confettiFall ${Math.random()*2+1.5}s ease-in forwards;animation-delay:${Math.random()*.8}s;`;
-    document.body.appendChild(el);setTimeout(()=>el.remove(),3500);
-  }
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    26. POURCENTAGE COMPÉTENCES
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initSkillPercent(){
-  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const bar=e.target,level=+bar.dataset.level,meta=bar.closest('.skill-item')?.querySelector('.skill-meta');if(!meta)return;let pct=meta.querySelector('.skill-percent');if(!pct){pct=document.createElement('span');pct.className='skill-percent';meta.appendChild(pct);}let cur=0;const timer=setInterval(()=>{cur+=level/50;if(cur>=level){cur=level;clearInterval(timer);}pct.textContent=Math.floor(cur)+'%';},20);obs.unobserve(bar);});},{threshold:0.3});
-  document.querySelectorAll('.skill-fill').forEach(b=>obs.observe(b));
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    27. WIDGETS HERO  CITATION TOURNANTE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initHeroWidgets(){
-  const quotes=["La géomatique, c'est l'art de lire la Terre.","Les cartes ne mentent pas  elles révèlent ce que les mots ne peuvent pas dire.","Chaque donnée spatiale raconte une histoire du territoire.","Visualiser le monde pour mieux le comprendre et l'améliorer.","L'avenir de l'Afrique se construit aussi avec des outils numériques.","La cartographie est le langage universel de notre planète."];
-  let qi=0;const el=document.getElementById('rotating-quote');
-  if(el){setInterval(()=>{el.style.opacity='0';setTimeout(()=>{qi=(qi+1)%quotes.length;el.textContent=quotes[qi];el.style.opacity='1';},500);},4000);}
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    28. â˜… PHOTO AVATAR  RECADRER EN HAUT
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function fixAvatarPosition(){
-  // Photo grande (hero-avatar-large)
-  const imgLarge=document.querySelector('.avatar-inner-large img');
-  if(imgLarge){imgLarge.style.objectFit='cover';imgLarge.style.objectPosition='top center';}
-  // Photo petite (hero-avatar classique si présente)
-  const imgSmall=document.querySelector('.avatar-inner img');
-  if(imgSmall){imgSmall.style.objectFit='cover';imgSmall.style.objectPosition='top center';}
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    29. â˜… MODE LECTURE  bouton flottant
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function injectReadModeBtn(){
-  if(document.getElementById('read-mode-btn'))return;
-  const btn=document.createElement('button');
-  btn.id='read-mode-btn';
-  btn.setAttribute('aria-label','Mode lecture');
-  btn.setAttribute('aria-pressed','false');
-  btn.setAttribute('title','Mode lecture (typo confortable)');
-  btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>`;
-  btn.addEventListener('click',toggleReadMode);
-  document.body.appendChild(btn);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    30. â˜… BARRE DE RECHERCHE PROJETS  injecter dans le HTML
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function injectProjectSearch(){
-  if(document.getElementById('project-search'))return;
-  const filterBarEl=document.getElementById('filter-bar');if(!filterBarEl)return;
-  const wrap=document.createElement('div');wrap.className='project-search-wrap';
-  wrap.innerHTML=`
-    <svg class="project-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    <input type="search" id="project-search" placeholder="${i18n[currentLang].projects.search}" autocomplete="off" aria-label="Rechercher un projet"/>`;
-  filterBarEl.parentNode.insertBefore(wrap,filterBarEl);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    31. â˜… COMPTEUR DE CARACTÈRES  injecter dans le HTML
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function injectCharCounter(){
-  if(document.getElementById('char-counter'))return;
-  const mf=document.getElementById('contact-message');if(!mf)return;
-  const counter=document.createElement('span');
-  counter.id='char-counter';
-  counter.className='';
-  counter.textContent=`0/1000 ${i18n[currentLang].contact.charCount}`;
-  mf.parentNode.appendChild(counter);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-   32. INITIALISATION GLOBALE
+   32. CARTE LEAFLET
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+function initLeafletMap(){
+  var mapEl=document.getElementById('leaflet-map');
+  if(!mapEl||typeof L==='undefined')return;
+  var map=L.map(mapEl,{zoomControl:true,scrollWheelZoom:true}).setView([14.788,-16.923],13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    attribution:'&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    maxZoom:19
+  }).addTo(map);
+  var greenIcon=L.divIcon({
+    className:'',
+    html:'<svg viewBox="0 0 32 48" width="28" height="42"><path d="M16 0C7.2 0 0 7.2 0 16c0 12 16 32 16 32s16-20 16-32C32 7.2 24.8 0 16 0z" fill="#1a6b4a" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="#fff"/></svg>',
+    iconSize:[28,42],
+    iconAnchor:[14,42],
+    popupAnchor:[0,-40]
+  });
+  var goldIcon=L.divIcon({
+    className:'',
+    html:'<svg viewBox="0 0 32 48" width="28" height="42"><path d="M16 0C7.2 0 0 7.2 0 16c0 12 16 32 16 32s16-20 16-32C32 7.2 24.8 0 16 0z" fill="#c9a84c" stroke="#fff" stroke-width="1.5"/><circle cx="16" cy="16" r="6" fill="#fff"/></svg>',
+    iconSize:[28,42],
+    iconAnchor:[14,42],
+    popupAnchor:[0,-40]
+  });
+  var places=[
+    {coords:[14.7911,-16.9259],icon:greenIcon,title:'Thiès',desc:'Capitale du département de Thiès'},
+    {coords:[14.7846,-16.9182],icon:goldIcon,title:'UFR Sciences de l\'Ingénieur',desc:'L2 Géomatique — Université Iba Der Thiam'},
+    {coords:[14.7933,-16.9327],icon:greenIcon,title:'Gare de Thiès',desc:'Pôle ferroviaire de la région'},
+    {coords:[14.79,-16.914],icon:greenIcon,title:'Marché central',desc:'Cœur économique et culturel de Thiès'}
+  ];
+  places.forEach(function(p){
+    L.marker(p.coords,{icon:p.icon}).addTo(map)
+      .bindPopup('<strong>'+p.title+'</strong><br>'+p.desc);
+  });
+}
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   33. INITIALISATION GLOBALE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function init(){
   initSelectors();
   applyTheme(getInitialTheme());
   themeToggleBtn?.addEventListener('click',toggleTheme);
   hideLoader();
-  document.addEventListener('mousemove',onMouseMove);
-  document.addEventListener('mouseleave',()=>{if(cursor)cursor.style.opacity='0';});
-  document.addEventListener('mouseenter',()=>{if(cursor)cursor.style.opacity='1';});
   hamburger?.addEventListener('click',toggleMobileMenu);
   window.addEventListener('scroll',handleNavbarScroll,{passive:true});
   mobileLinks.forEach(l=>l.addEventListener('click',()=>{mobileMenu?.classList.remove('open');if(hamburger){hamburger.classList.remove('open');hamburger.setAttribute('aria-expanded','false');}}));
   langToggleBtn?.addEventListener('click',toggleLanguage);
   renderProjects('all');
   renderSkills();
-  injectProjectSearch();      // â˜… Barre recherche
-  injectCharCounter();        // â˜… Compteur caractères
-  injectReadModeBtn();        // â˜… Bouton mode lecture
   updateLanguage();
   initProjectFilters();
-  initProjectSearch();
-  initCardPrintButtons();
   initContactForm();
   initSmoothScroll();
   initBackToTop();
   initScrollReveal();
   initSectionObserver();
-  initCursorHover();
   initParallax();
   initGalleryModal();
   initCarousel();
@@ -996,19 +898,11 @@ function init(){
   initProgressBar();
   initShareBtn();
   initLangueBars();
-  initSkillPercent();
-  initHeroWidgets();
-  fixAvatarPosition();        // â˜… Photo recadrée
+  initLeafletMap();
   navLinks[0]?.classList.add('active');
   if(footerYear)footerYear.textContent=new Date().getFullYear();
 
   // â˜… Nouvelles fonctionnalités
-  initBackToTopPro();
-  initCopyEmail();
-  initCursorParticles();
-  initNavIndicator();
-  initQuickSearch();
-  enhanceContactForm();
 
 
   // Réinitialiser compteur visiteurs si demandé
@@ -1021,783 +915,61 @@ document.addEventListener('DOMContentLoaded',init);
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… BOUTON RETOUR EN HAUT AVEC PROGRESSION CIRCULAIRE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initBackToTopPro(){
-  const btn = document.getElementById('back-to-top');
-  if(!btn) return;
-
-  // Remplacer le contenu du bouton par un anneau de progression
-  btn.innerHTML = `
-    <div class="back-top-ring" id="back-top-ring"></div>
-    <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-      <path d="M18 15l-6-6-6 6"/>
-    </svg>`;
-
-  const ring = document.getElementById('back-top-ring');
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docH = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docH > 0 ? (scrollTop / docH) * 100 : 0;
-
-    btn.classList.toggle('visible', scrollTop > 300);
-    if(ring) ring.style.setProperty('--prog', Math.round(pct) + '%');
-  }, { passive: true });
-
-  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… COPIER EMAIL AU CLIC
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initCopyEmail(){
-  // Trouver la carte email dans contact-info
-  const contactInfo = document.querySelector('.contact-info');
-  if(!contactInfo) return;
-
-  // Chercher le lien email existant
-  const emailLinks = contactInfo.querySelectorAll('a[href^="mailto:"]');
-  emailLinks.forEach(link => {
-    const email = link.getAttribute('href').replace('mailto:', '');
-    const btn = document.createElement('button');
-    btn.className = 'copy-email-btn';
-    btn.title = "Copier l'email";
-    btn.innerHTML = `${email} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`;
-    btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(email); } catch(e) {}
-      showToast('ðŸ“‹ Email copié : ' + email);
-      btn.innerHTML = `âœ… Copié ! <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>`;
-      setTimeout(() => {
-        btn.innerHTML = `${email} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`;
-      }, 2000);
-    });
-    link.parentNode.replaceChild(btn, link);
-  });
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… MODE PRÉSENTATION  DÉFILEMENT AUTO SECTION PAR SECTION
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initPresentationMode(){
-  let presentationOn = false;
-  let presentationTimer = null;
-  const sections = Array.from(document.querySelectorAll('section[id]'));
-
-  function injectPresentationBtn(){
-    if(document.getElementById('presentation-btn')) return;
-    const btn = document.createElement('button');
-    btn.id = 'presentation-btn';
-    btn.setAttribute('aria-label', 'Mode présentation');
-    btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('title', 'Mode présentation automatique');
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <polygon points="5 3 19 12 5 21 5 3"/>
-    </svg>`;
-    btn.addEventListener('click', togglePresentation);
-    document.body.appendChild(btn);
-  }
-
-  function togglePresentation(){
-    presentationOn = !presentationOn;
-    const btn = document.getElementById('presentation-btn');
-    if(btn) btn.setAttribute('aria-pressed', String(presentationOn));
-
-    if(presentationOn){
-      showToast('â–¶ï¸ Mode présentation activé  défilement auto', 'success', 3000);
-      let idx = 0;
-      // Aller à la première section
-      scrollToSection(idx);
-      presentationTimer = setInterval(() => {
-        idx++;
-        if(idx >= sections.length){
-          // Fin  arrêter
-          clearInterval(presentationTimer);
-          presentationOn = false;
-          if(btn) btn.setAttribute('aria-pressed', 'false');
-          showToast('â¹ï¸ Présentation terminée');
-          return;
-        }
-        scrollToSection(idx);
-      }, 5000); // 5 secondes par section
-    } else {
-      clearInterval(presentationTimer);
-      showToast('â¹ï¸ Mode présentation arrêté');
-    }
-  }
-
-  function scrollToSection(idx){
-    if(!sections[idx]) return;
-    const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 68;
-    window.scrollTo({ top: sections[idx].offsetTop - navH, behavior: 'smooth' });
-  }
-
-  injectPresentationBtn();
-}
-
-
-
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… COMPTEUR DE VISITEURS SIMULÉ
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initVisitorCounter(){
-  const el = document.createElement('div');
-  el.id = 'visitor-counter';
-
-  // Générer un nombre simulé réaliste (entre 1200 et 2500)
-  // Compteur repart de 0, s'incrémente à chaque visite
-  const stored = (function(){ try{return localStorage.getItem('vc_count');}catch(e){return null;} })();
-  let count = stored ? parseInt(stored) + 1 : 1;
-  try{localStorage.setItem('vc_count', count);}catch(e){}
-  const formatted = count.toLocaleString('fr-FR');
-
-  el.innerHTML = `<span class="vc-dot"></span><span>ðŸ‘ï¸ <span class="vc-num">${formatted}</span> visiteurs</span>`;
-  document.body.appendChild(el);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… TIMER TEMPS PASSÉ SUR LE SITE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initSiteTimer(){
-  const el = document.createElement('div');
-  el.id = 'site-timer';
-  el.innerHTML = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
-    </svg>
-    <span id="timer-display">0:00</span>`;
-  document.body.appendChild(el);
-
-  let seconds = 0;
-  const display = document.getElementById('timer-display');
-  setInterval(() => {
-    seconds++;
-    const m = Math.floor(seconds / 60);
-    const s = seconds % 60;
-    if(display) display.textContent = `${m}:${String(s).padStart(2,'0')}`;
-  }, 1000);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… BOUTON TÉLÉCHARGER EN PDF
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initPdfBtn(){
-  const btn = document.createElement('button');
-  btn.id = 'pdf-btn';
-  btn.setAttribute('aria-label', 'Télécharger en PDF');
-  btn.setAttribute('title', 'Télécharger le portfolio en PDF');
-  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-    <path d="M14 2v6h6M9 13h6M9 17h6M9 9h1"/>
-  </svg>`;
-  btn.addEventListener('click', () => {
-    showToast('ðŸ–¨ï¸ Génération du PDF en coursâ€¦', 'success', 2000);
-    setTimeout(() => window.print(), 500);
-  });
-  document.body.appendChild(btn);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… PARTICULES SUR LE CURSEUR
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initCursorParticles(){
-  const colors = ['#1a6b4a','#c9a84c','#22c55e','#2ed186','#e4b84e'];
-  let lastX = 0, lastY = 0;
-
-  document.addEventListener('mousemove', (e) => {
-    // Créer particule seulement si le curseur a bougé assez
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-    if(Math.abs(dx) + Math.abs(dy) < 8) return;
-    lastX = e.clientX; lastY = e.clientY;
-
-    const p = document.createElement('div');
-    p.className = 'cursor-particle';
-    const size = Math.random() * 6 + 3;
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    p.style.cssText = `
-      left: ${e.clientX}px; top: ${e.clientY}px;
-      width: ${size}px; height: ${size}px;
-      background: ${color};
-      margin-left: -${size/2}px; margin-top: -${size/2}px;
-    `;
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 800);
-  }, { passive: true });
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… INDICATEUR SECTION ACTUELLE DANS NAVBAR (déjà géré par .active)
    + amélioration : point clignotant plus visible
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initNavIndicator(){
-  // Déjà géré par initSectionObserver + CSS .nav-link.active::after
-  // On ajoute juste un smooth scroll highlight
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
-    });
-  });
-}
-
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… BOUTONS FLOTTANTS PROFESSIONNELS SUPPLÉMENTAIRES
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-
-function initExtraButtons(){
-
-  // â”€â”€ Bouton Scroll vers le bas â”€â”€
-  if(!document.getElementById('scroll-down-btn')){
-    const btn = document.createElement('button');
-    btn.id = 'scroll-down-btn';
-    btn.setAttribute('aria-label', 'Défiler vers le bas');
-    btn.setAttribute('title', 'Section suivante');
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M6 9l6 6 6-6"/></svg>`;
-    btn.style.cssText = `position:fixed;bottom:144px;left:28px;width:40px;height:40px;border-radius:50%;
-      background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(12px);
-      display:flex;align-items:center;justify-content:center;color:var(--text-secondary);
-      box-shadow:var(--shadow-md);cursor:pointer;z-index:900;transition:all 0.3s ease;`;
-    btn.addEventListener('mouseenter', () => { btn.style.color='var(--accent)'; btn.style.borderColor='var(--accent)'; btn.style.transform='translateY(-3px)'; });
-    btn.addEventListener('mouseleave', () => { btn.style.color=''; btn.style.borderColor=''; btn.style.transform=''; });
-    btn.addEventListener('click', () => {
-      const sections = Array.from(document.querySelectorAll('section[id]'));
-      const scrollY = window.scrollY + window.innerHeight / 2;
-      const next = sections.find(s => s.offsetTop > scrollY);
-      if(next) window.scrollTo({ top: next.offsetTop - 68, behavior: 'smooth' });
-    });
-    document.body.appendChild(btn);
-  }
-
-  // â”€â”€ Bouton Copier lien â”€â”€
-  if(!document.getElementById('copy-link-btn')){
-    const btn = document.createElement('button');
-    btn.id = 'copy-link-btn';
-    btn.setAttribute('aria-label', 'Copier le lien');
-    btn.setAttribute('title', 'Copier le lien du portfolio');
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>`;
-    btn.style.cssText = `position:fixed;bottom:96px;left:28px;width:40px;height:40px;border-radius:50%;
-      background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(12px);
-      display:flex;align-items:center;justify-content:center;color:var(--text-secondary);
-      box-shadow:var(--shadow-md);cursor:pointer;z-index:900;transition:all 0.3s ease;`;
-    btn.addEventListener('mouseenter', () => { btn.style.color='var(--accent)'; btn.style.borderColor='var(--accent)'; btn.style.transform='translateY(-3px)'; });
-    btn.addEventListener('mouseleave', () => { btn.style.color=''; btn.style.borderColor=''; btn.style.transform=''; });
-    btn.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(window.location.href); } catch(e){}
-      showToast('ðŸ”— Lien copié dans le presse-papier !');
-      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M20 6L9 17l-5-5"/></svg>`;
-      setTimeout(() => {
-        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>`;
-      }, 2000);
-    });
-    document.body.appendChild(btn);
-  }
-
-  // â”€â”€ Bouton Haut de page (gauche bas) â”€â”€
-  if(!document.getElementById('go-top-left')){
-    const btn = document.createElement('button');
-    btn.id = 'go-top-left';
-    btn.setAttribute('aria-label', 'Retour en haut');
-    btn.setAttribute('title', 'Retour en haut');
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M18 15l-6-6-6 6"/></svg>`;
-    btn.style.cssText = `position:fixed;bottom:48px;left:28px;width:40px;height:40px;border-radius:50%;
-      background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(12px);
-      display:flex;align-items:center;justify-content:center;color:var(--text-secondary);
-      box-shadow:var(--shadow-md);cursor:pointer;z-index:900;transition:all 0.3s ease;
-      opacity:0;pointer-events:none;`;
-    window.addEventListener('scroll', () => {
-      if(window.scrollY > 400){ btn.style.opacity='1'; btn.style.pointerEvents='auto'; }
-      else { btn.style.opacity='0'; btn.style.pointerEvents='none'; }
-    }, {passive:true});
-    btn.addEventListener('mouseenter', () => { btn.style.color='var(--accent)'; btn.style.borderColor='var(--accent)'; });
-    btn.addEventListener('mouseleave', () => { btn.style.color=''; btn.style.borderColor=''; });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    document.body.appendChild(btn);
-  }
-
-  // â•â• FORCER BOUTON SURPRISE VISIBLE â•â•
-  var surpriseBtn = document.getElementById('surprise-btn');
-  if(surpriseBtn){
-    surpriseBtn.style.cssText = `
-      position:fixed !important;
-      bottom:200px !important;
-      right:28px !important;
-      width:48px !important;
-      height:48px !important;
-      border-radius:50% !important;
-      background:linear-gradient(135deg,var(--accent),var(--gold)) !important;
-      font-size:1.4rem !important;
-      box-shadow:0 4px 20px rgba(26,107,74,0.5) !important;
-      display:flex !important;
-      align-items:center !important;
-      justify-content:center !important;
-      cursor:pointer !important;
-      z-index:9000 !important;
-      border:none !important;
-      animation:surprisePulse 2s ease-in-out infinite !important;
-    `;
-    surpriseBtn.style.removeProperty('display');
-  }
-}
-
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… NOTIFICATION SIGNAL VISITEUR
    Envoie une notification (ou son) quand quelqu'un visite
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initVisitorSignal(){
-  // Notification visuelle + sonore simulée
-  const visits = parseInt((function(){try{return localStorage.getItem('vc_count');}catch(e){return null;}})() || '1');
-
-  // Créer une notification toast spéciale
-  setTimeout(() => {
-    const notif = document.createElement('div');
-    notif.id = 'visitor-notif';
-    notif.style.cssText = `
-      position:fixed; top:90px; right:20px; z-index:99999;
-      background:var(--bg-alt); border:1px solid var(--accent);
-      border-radius:16px; padding:14px 18px;
-      box-shadow:0 8px 32px rgba(26,107,74,0.3);
-      display:flex; align-items:center; gap:12px;
-      max-width:300px; font-size:0.88rem;
-      transform:translateX(120%); transition:transform 0.4s ease;
-    `;
-    notif.innerHTML = `
-      <span style="font-size:1.5rem;">ðŸ‘‹</span>
-      <div>
-        <div style="font-weight:700;color:var(--accent);margin-bottom:2px;">Nouveau visiteur !</div>
-        <div style="color:var(--text-secondary);font-size:0.82rem;">Visite nÂ°<strong style="color:var(--accent)">${visits}</strong>  Bienvenue sur mon portfolio ðŸ‡¸ðŸ‡³</div>
-      </div>
-      <button onclick="this.parentElement.remove()" style="margin-left:auto;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;padding:2px;">âœ•</button>
-    `;
-    document.body.appendChild(notif);
-    setTimeout(() => { notif.style.transform = 'translateX(0)'; }, 100);
-    setTimeout(() => {
-      notif.style.transform = 'translateX(120%)';
-      setTimeout(() => notif.remove(), 400);
-    }, 5000);
-  }, 2500);
-
-  // Son supprimé  AudioContext nécessite un geste utilisateur
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… BADGE ONLINE  indique que la géomaticienne est en ligne
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initOnlineBadge(){
-  const badge = document.createElement('div');
-  badge.style.cssText = `
-    position:fixed; bottom:28px; left:80px;
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:20px; padding:5px 12px;
-    font-size:0.75rem; font-weight:600; color:var(--text-muted);
-    backdrop-filter:blur(12px); z-index:900;
-    display:flex; align-items:center; gap:6px;
-  `;
-  badge.innerHTML = `
-    <span style="width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;animation:pulseBadge 2s ease-in-out infinite;"></span>
-    <span style="color:#22c55e;font-weight:700;">En ligne</span>
-  `;
-  document.body.appendChild(badge);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… BARRE DE RECHERCHE GLOBALE (Ctrl+K)
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initQuickSearch(){
-  // Raccourci clavier Ctrl+K
-  document.addEventListener('keydown', (e) => {
-    if((e.ctrlKey || e.metaKey) && e.key === 'k'){
-      e.preventDefault();
-      const searchInput = document.getElementById('project-search');
-      if(searchInput){
-        searchInput.focus();
-        searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast('ðŸ” Rechercher dans les projetsâ€¦', 'success', 2000);
-      }
-    }
-  });
-}
-
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… PUSH NOTIFICATION VISITEUR
    Demande permission + envoie notification au chargement
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initPushNotification(){
-  if(!('Notification' in window)) return;
-
-  // Demander permission si pas encore accordée
-  if(Notification.permission === 'default'){
-    setTimeout(() => {
-      Notification.requestPermission().then(perm => {
-        if(perm === 'granted') sendVisitorNotif();
-      });
-    }, 3000);
-  } else if(Notification.permission === 'granted'){
-    sendVisitorNotif();
-  }
-}
-
-function sendVisitorNotif(){
-  const visits = parseInt((function(){try{return localStorage.getItem('vc_count');}catch(e){return null;}})() || '1');
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Bonjour' : hour < 18 ? 'Bon après-midi' : 'Bonsoir';
-  const country = Intl.DateTimeFormat().resolvedOptions().timeZone || 'monde';
-
-  try {
-    const notif = new Notification('ðŸ‡¸ðŸ‡³ Nouveau visiteur sur votre portfolio !', {
-      body: `${greeting} ! Visite nÂ°${visits}  fuseau : ${country}`,
-      icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%231a6b4a"/><text y=".9em" font-size="65" x="10" font-weight="bold" fill="white">MT</text></svg>',
-      badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%231a6b4a"/></svg>',
-      tag: 'visitor-notif',
-      requireInteraction: false
-    });
-    notif.onclick = () => { window.focus(); notif.close(); };
-    setTimeout(() => notif.close(), 6000);
-  } catch(e) {}
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… DÉTECTION HEURE LOCALE  Bonjour/Bonsoir
    Modifie le badge hero selon l'heure
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initTimeGreeting(){
-  const hour = new Date().getHours();
-  let greeting, emoji;
-
-  if(hour >= 5 && hour < 12){
-    greeting = 'Bonjour'; emoji = 'ðŸŒ…';
-  } else if(hour >= 12 && hour < 17){
-    greeting = 'Bon après-midi'; emoji = 'â˜€ï¸';
-  } else if(hour >= 17 && hour < 21){
-    greeting = 'Bonsoir'; emoji = 'ðŸŒ†';
-  } else {
-    greeting = 'Bonne nuit'; emoji = 'ðŸŒ™';
-  }
-
-  // Ajouter salutation sous le badge hero
-  const badge = document.querySelector('.hero-badge');
-  if(badge){
-    const greetEl = document.createElement('span');
-    greetEl.style.cssText = `
-      display:block; font-size:0.78rem; color:var(--text-muted);
-      margin-top:8px; font-style:italic;
-    `;
-    greetEl.textContent = `${emoji} ${greeting}  Il est ${String(hour).padStart(2,'0')}h${String(new Date().getMinutes()).padStart(2,'0')} à Thiès`;
-    badge.insertAdjacentElement('afterend', greetEl);
-  }
-
-  // Toast de bienvenue selon l'heure
-  setTimeout(() => {
-    showToast(`${emoji} ${greeting} ! Bienvenue sur mon portfolio ðŸ‡¸ðŸ‡³`, 'success', 4000);
-  }, 2000);
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… CARTE MONDE VISITEURS (via ipapi.co  gratuit)
    Affiche pays et drapeau du visiteur
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initVisitorMap(){
-  fetch('https://ipapi.co/json/')
-    .then(r => r.json())
-    .then(data => {
-      const country = data.country_name || 'Monde';
-      const city    = data.city || '';
-      const flag    = data.country_code
-        ? String.fromCodePoint(...[...data.country_code].map(c => 0x1F1E6 + c.charCodeAt(0) - 65))
-        : 'ðŸŒ';
-
-      // Mettre à jour le compteur visiteurs
-      const vc = document.getElementById('visitor-counter');
-      if(vc){
-        const num = vc.querySelector('.vc-num');
-        if(num){
-          vc.innerHTML = `
-            <span class="vc-dot"></span>
-            <span>${flag} <span class="vc-num">${num ? num.textContent : ''}</span> visiteurs Â· ${city || country}</span>
-          `;
-        }
-      }
-
-      // Mini carte flottante avec pays
-      const mapBadge = document.createElement('div');
-      mapBadge.style.cssText = `
-        position:fixed; bottom:68px; left:28px;
-        background:var(--surface); border:1px solid var(--border);
-        border-radius:12px; padding:6px 12px;
-        font-size:0.75rem; color:var(--text-muted);
-        backdrop-filter:blur(12px); z-index:900;
-        display:flex; align-items:center; gap:6px;
-        box-shadow:var(--shadow-sm);
-      `;
-      mapBadge.innerHTML = `<span style="font-size:1rem;">${flag}</span> <span>Vous êtes à <strong style="color:var(--accent)">${city || country}</strong></span>`;
-      document.body.appendChild(mapBadge);
-
-      // Disparaît après 8 secondes
-      setTimeout(() => {
-        mapBadge.style.opacity = '0';
-        mapBadge.style.transition = 'opacity 0.5s';
-        setTimeout(() => mapBadge.remove(), 500);
-      }, 8000);
-    })
-    .catch(() => {}); // Silencieux si API indisponible
-}
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… BOUTON RECOMMANDER LE PORTFOLIO
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initRecommendBtn(){
-  if(document.getElementById('recommend-btn')) return;
-
-  const btn = document.createElement('button');
-  btn.id = 'recommend-btn';
-  btn.setAttribute('title', 'Recommander ce portfolio');
-  btn.style.cssText = `
-    position:fixed; bottom:192px; left:28px;
-    width:40px; height:40px; border-radius:50%;
-    background:var(--surface); border:1px solid var(--border);
-    backdrop-filter:blur(12px); display:flex;
-    align-items:center; justify-content:center;
-    color:var(--text-secondary); box-shadow:var(--shadow-md);
-    cursor:pointer; z-index:900; transition:all 0.3s ease;
-    font-size:1.1rem;
-  `;
-  btn.textContent = 'â­';
-  btn.addEventListener('mouseenter', () => {
-    btn.style.transform = 'scale(1.15)';
-    btn.style.borderColor = 'var(--gold)';
-  });
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = '';
-    btn.style.borderColor = '';
-  });
-  btn.addEventListener('click', () => {
-    // Ouvrir modal de recommandation
-    const modal = document.createElement('div');
-    modal.style.cssText = `
-      position:fixed; inset:0; z-index:99999;
-      background:rgba(0,0,0,0.7); backdrop-filter:blur(6px);
-      display:flex; align-items:center; justify-content:center;
-    `;
-    modal.innerHTML = `
-      <div style="background:var(--bg-alt);border:1px solid var(--border);border-radius:24px;
-        padding:36px;max-width:440px;width:90%;text-align:center;box-shadow:var(--shadow-lg);">
-        <div style="font-size:2.5rem;margin-bottom:12px;">â­</div>
-        <h3 style="font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:8px;">Recommander ce portfolio</h3>
-        <p style="color:var(--text-secondary);font-size:0.95rem;margin-bottom:24px;">
-          Vous avez aimé ce portfolio ? Partagez-le avec vos contacts !
-        </p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button onclick="navigator.clipboard.writeText(window.location.href);this.textContent='âœ… Copié !'" 
-            style="background:var(--accent);color:#fff;border:none;border-radius:50px;padding:10px 20px;font-weight:600;cursor:pointer;font-size:0.9rem;">
-            ðŸ”— Copier le lien
-          </button>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(window.location.href) 
-            target="_blank"
-            style="background:#0077b5;color:#fff;border-radius:50px;padding:10px 20px;font-weight:600;font-size:0.9rem;text-decoration:none;">
-            ðŸ’¼ LinkedIn
-          </a>
-          <a href="https://wa.me/?text=Découvrez le portfolio de Mariane Thiam : "+encodeURIComponent(window.location.href)
-            target="_blank"
-            style="background:#25d366;color:#fff;border-radius:50px;padding:10px 20px;font-weight:600;font-size:0.9rem;text-decoration:none;">
-            ðŸ“± WhatsApp
-          </a>
-        </div>
-        <button onclick="this.closest('[style*=fixed]').remove()" 
-          style="margin-top:20px;background:none;border:1px solid var(--border);border-radius:50px;
-          padding:8px 20px;color:var(--text-muted);cursor:pointer;font-size:0.88rem;">
-          Fermer
-        </button>
-      </div>
-    `;
-    modal.addEventListener('click', e => { if(e.target === modal) modal.remove(); });
-    document.body.appendChild(modal);
-  });
-  document.body.appendChild(btn);
-}
-
-
-
-
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    NOTIFICATION EMAIL + FORMULAIRE AMELIORE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-function initEmailNotification(){
-  if(sessionStorage.getItem('notif_sent')) return;
-  sessionStorage.setItem('notif_sent', '1');
-
-  fetch('https://ipapi.co/json/')
-    .then(function(r){ return r.json(); })
-    .then(function(geo){
-      var country = geo.country_name || 'Inconnu';
-      var city    = geo.city || 'Inconnue';
-      var visits  = (function(){try{return localStorage.getItem('vc_count');}catch(e){return null;}})() || '1';
-      var time    = new Date().toLocaleString('fr-FR');
-
-  // console.log('Visiteur: ' + city + ', ' + country + ' - Visite nÂ°' + visits + ' - ' + time);
-
-      // Pour activer l'email réel: configurez EmailJS sur emailjs.com
-      // et décommentez le code dans le README
-    })
-    .catch(function(){
-      // toast visiteur désactivé
-    });
-}
-
-function enhanceContactForm(){
-  var form = document.getElementById('contact-form');
-  if(!form) return;
-
-  // Chips de sujet
-  var nameGroup = form.querySelector('.form-group:first-child');
-  if(nameGroup && !document.getElementById('subject-chips')){
-    var subjectDiv = document.createElement('div');
-    subjectDiv.className = 'form-group';
-    subjectDiv.id = 'subject-chips';
-
-    var label = document.createElement('label');
-    label.textContent = currentLang==='en' ? 'Subject of your message' : 'Sujet de votre message';
-    label.style.cssText = 'display:block;font-size:0.96rem;font-weight:600;color:var(--text-secondary);margin-bottom:8px;';
-    subjectDiv.appendChild(label);
-
-    var chipsWrap = document.createElement('div');
-    chipsWrap.className = 'form-subject-wrap';
-    var subjects = currentLang==='en' ? [
-      {val:'Collaboration', label:'ðŸ¤ Collaboration'},
-      {val:'Stage', label:'ðŸŽ“ Internship / Job'},
-      {val:'Projet SIG', label:'ðŸ—ºï¸ GIS Project'},
-      {val:'Dev Web', label:'ðŸ’» Web Dev'},
-      {val:'Autre', label:'ðŸ’¬ Other'}
-    ] : [
-      {val:'Collaboration', label:'ðŸ¤ Collaboration'},
-      {val:'Stage', label:'ðŸŽ“ Stage / Emploi'},
-      {val:'Projet SIG', label:'ðŸ—ºï¸ Projet SIG'},
-      {val:'Dev Web', label:'ðŸ’» Dev Web'},
-      {val:'Autre', label:'ðŸ’¬ Autre'}
-    ];
-    var hiddenInput = document.createElement('input');
-    hiddenInput.type = 'hidden';
-    hiddenInput.id = 'contact-subject';
-    hiddenInput.value = 'Collaboration';
-
-    subjects.forEach(function(s, idx){
-      var chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'subject-chip' + (idx === 0 ? ' active' : '');
-      chip.dataset.value = s.val;
-      chip.textContent = s.label;
-      chip.addEventListener('click', function(){
-        chipsWrap.querySelectorAll('.subject-chip').forEach(function(c){ c.classList.remove('active'); });
-        chip.classList.add('active');
-        hiddenInput.value = s.val;
-      });
-      chipsWrap.appendChild(chip);
-    });
-
-    subjectDiv.appendChild(chipsWrap);
-    subjectDiv.appendChild(hiddenInput);
-    form.insertBefore(subjectDiv, nameGroup);
-  }
-
-  // Étoiles de satisfaction
-  var msgEl = document.getElementById('contact-message');
-  if(msgEl && !document.getElementById('star-rating')){
-    var ratingDiv = document.createElement('div');
-    ratingDiv.id = 'star-rating';
-    ratingDiv.className = 'form-group';
-    ratingDiv.style.cssText = 'margin-top:12px;';
-
-    var rLabel = document.createElement('label');
-    rLabel.textContent = 'Votre impression du portfolio';
-    rLabel.style.cssText = 'display:block;font-size:0.96rem;font-weight:600;color:var(--text-secondary);margin-bottom:8px;';
-    ratingDiv.appendChild(rLabel);
-
-    var starsRow = document.createElement('div');
-    starsRow.style.cssText = 'display:flex;gap:6px;align-items:center;';
-    var ratingLabels = ['','Pas convaincu','Correct','Bien','Très bien','Excellent !'];
-    var ratingInfo = document.createElement('span');
-    ratingInfo.style.cssText = 'font-size:0.82rem;color:var(--text-muted);margin-left:8px;';
-    var hiddenRating = document.createElement('input');
-    hiddenRating.type = 'hidden';
-    hiddenRating.id = 'contact-rating';
-
-    for(var i=1; i<=5; i++){
-      (function(val){
-        var star = document.createElement('button');
-        star.type = 'button';
-        star.className = 'star-btn';
-        star.textContent = 'â­';
-        star.addEventListener('click', function(){
-          hiddenRating.value = val;
-          ratingInfo.textContent = ratingLabels[val];
-          starsRow.querySelectorAll('.star-btn').forEach(function(s,idx){
-            s.style.opacity = idx < val ? '1' : '0.35';
-          });
-        });
-        starsRow.appendChild(star);
-      })(i);
-    }
-
-    starsRow.appendChild(ratingInfo);
-    ratingDiv.appendChild(starsRow);
-    ratingDiv.appendChild(hiddenRating);
-    msgEl.closest('.form-group').insertAdjacentElement('afterend', ratingDiv);
-  }
-}
-
-
-
-
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    â˜… CONFETTIS AUTOMATIQUES À L'OUVERTURE DU SITE
 â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
-function initOpeningConfetti(){
-  // Ne lancer qu'une seule fois par session
-  if(sessionStorage.getItem('confetti_done')) return;
-  sessionStorage.setItem('confetti_done', '1');
-
-  setTimeout(function(){
-    var colors = ['#1a6b4a','#c9a84c','#22c55e','#ffffff','#2ed186','#e4b84e','#ff6b6b','#4ecdc4'];
-    var count = 0;
-    var maxConfetti = 120;
-
-    function burst(){
-      for(var i = 0; i < 8; i++){
-        var el = document.createElement('div');
-        var size = Math.random() * 10 + 4;
-        var color = colors[Math.floor(Math.random() * colors.length)];
-        var startX = Math.random() * 100;
-        var duration = Math.random() * 2 + 1.5;
-        var delay = Math.random() * 0.5;
-        var shape = Math.random() > 0.5 ? '50%' : '2px';
-        el.style.cssText = 'position:fixed;top:-10px;left:' + startX + 'vw;' +
-          'width:' + size + 'px;height:' + size + 'px;' +
-          'background:' + color + ';' +
-          'border-radius:' + shape + ';' +
-          'pointer-events:none;z-index:99999;' +
-          'animation:confettiFall ' + duration + 's ease-in ' + delay + 's forwards;';
-        document.body.appendChild(el);
-        setTimeout(function(){ el.remove(); }, (duration + delay + 0.5) * 1000);
-        count++;
-      }
-    }
-
-    // 5 vagues de confettis
-    var wave = 0;
-    var interval = setInterval(function(){
-      burst();
-      wave++;
-      if(wave >= 5 || count >= maxConfetti){
-        clearInterval(interval);
-      }
-    }, 300);
-
-    // Toast de bienvenue festif
-    showToast('ðŸŽ‰ Bienvenue sur le portfolio de Mariane Thiam ! ðŸ‡¸ðŸ‡³', 'success', 4000);
-
-  }, 1800); // Après le loader
-}
-

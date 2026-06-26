@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portfolio de Mariane Thiam — Étudiante en Géomatique & Développement Web. Découvrez mes projets, compétences et formations en cartographie, SIG et technologies web." />
   <meta name="author" content="Mariane Thiam" />
+  <meta name="keywords" content="Mariane Thiam, portfolio, géomatique, SIG, développement web, cartographie, Thiès, Sénégal, UFR SI, télédétection" />
   <meta property="og:title" content="Mariane Thiam — Géomatique &amp; Développement Web" />
   <meta property="og:description" content="Portfolio de Mariane Thiam — Étudiante en L2 Géomatique. Projets, compétences et formations en cartographie, SIG et développement web." />
   <meta property="og:type" content="website" />
@@ -16,6 +17,7 @@
   <title>Mariane Thiam — Géomatique &amp; Développement Web</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b4a'/><text y='.9em' font-size='65' x='10' font-family='sans-serif' font-weight='bold' fill='white'>MT</text></svg>" />
   <link rel="stylesheet" href="style.css?v=1775649716" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     @keyframes autoHide{99%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
     #loader:not(.hidden){animation:autoHide 0.4s ease 1.8s forwards}
@@ -31,7 +33,7 @@
     .social-link{transition:transform .3s ease}
     .social-link:hover{transform:translateY(-4px)}
     .reveal-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--delay,0s)}
-    section .reveal-up,.formation-card,.timeline-item,.timeline-content,.contact-card{opacity:1!important;transform:none!important}
+    body:not(.js-loaded) section .reveal-up,body:not(.js-loaded) .formation-card,body:not(.js-loaded) .timeline-item,body:not(.js-loaded) .timeline-content,body:not(.js-loaded) .contact-card{opacity:1!important;transform:none!important}
     @keyframes pulseDot{0%{transform:scale(1);opacity:.8}70%{transform:scale(2.2);opacity:0}100%{transform:scale(1);opacity:0}}
     .timeline-dot{position:relative}
     .timeline-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:pulseDot 2.5s ease-out infinite}
@@ -98,10 +100,6 @@
   <!-- BARRE DE PROGRESSION -->
   <div id="progress-bar" aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
 
-  <!-- CURSEUR -->
-  <div id="cursor" aria-hidden="true"></div>
-  <div id="cursor-trail" aria-hidden="true"></div>
-
   <!-- NAVBAR -->
   <header id="navbar" role="banner">
     <nav class="nav-container" aria-label="Navigation principale">
@@ -118,12 +116,14 @@
         <li><a href="#interests" class="nav-link" data-section="interests">Intérêts</a></li>
 
         <li><a href="#outils"    class="nav-link" data-section="outils">Outils</a></li>
+        <li><a href="#map"       class="nav-link" data-section="map">Carte</a></li>
         <li><a href="#contact"   class="nav-link" data-section="contact">Contact</a></li>
       </ul>
       <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
         <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
       </button>
       <button id="lang-toggle" class="lang-toggle" aria-label="Changer la langue" title="Switch language">
+        <span id="lang-flag" aria-hidden="true">🇫🇷</span>
         <span id="lang-text">FR</span>
       </button>
       <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu mobile">
@@ -139,6 +139,7 @@
           <li><a href="#interests" class="mobile-link">Intérêts</a></li>
 
           <li><a href="#outils"    class="mobile-link">Outils</a></li>
+          <li><a href="#map"       class="mobile-link">Carte</a></li>
           <li><a href="#contact"   class="mobile-link">Contact</a></li>
         </ul>
       </div>
@@ -335,16 +336,6 @@
           </div>
         </div>
 
-        <!-- Carte identité -->
-        <div class="about-identity reveal-up">
-          <div class="identity-row"><span class="identity-icon">📍</span><div><div class="identity-label">Localisation</div><div class="identity-value">Thiès, Sénégal</div></div></div>
-          <div class="identity-row"><span class="identity-icon">🎓</span><div><div class="identity-label">Université</div><div class="identity-value">Iba Der Thiam</div></div></div>
-          <div class="identity-row"><span class="identity-icon">🗣️</span><div><div class="identity-label">Langues</div><div class="identity-value">Français · Wolof</div></div></div>
-          <div class="identity-row"><span class="identity-icon">💡</span><div><div class="identity-label">Statut</div><div class="identity-value">L2 Géomatique</div></div></div>
-          <div class="identity-row"><span class="identity-icon">🎯</span><div><div class="identity-label">Objectif</div><div class="identity-value">Dev. Afrique</div></div></div>
-          <div class="identity-row"><span class="identity-icon">📧</span><div><div class="identity-label">Email</div><div class="identity-value">mariane...</div></div></div>
-        </div>
-
         <!-- Citation personnelle -->
         <div class="about-quote reveal-up">
           <div class="about-quote-icon">"</div>
@@ -356,17 +347,17 @@
         <div class="about-timeline reveal-up">
           <div class="timeline-step active">
             <div class="timeline-dot"></div>
-            <div class="timeline-year">2022</div>
+            <div class="timeline-year">2024</div>
             <div class="timeline-label">Bac S</div>
           </div>
           <div class="timeline-step active">
             <div class="timeline-dot"></div>
-            <div class="timeline-year">2023 — 2024</div>
+            <div class="timeline-year">2024 — 2025</div>
             <div class="timeline-label">L1 Géomatique</div>
           </div>
           <div class="timeline-step active">
             <div class="timeline-dot"></div>
-            <div class="timeline-year">2024 — 2025</div>
+            <div class="timeline-year">2025 — 2026</div>
             <div class="timeline-label">L2 Géomatique</div>
           </div>
         </div>
@@ -385,7 +376,7 @@
           <article class="formation-card reveal-up">
             <div class="formation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
             <div class="formation-body">
-              <time class="formation-date" datetime="2021/2022">2021 — 2022</time>
+              <time class="formation-date" datetime="2024">2024</time>
               <h3 class="formation-title">Baccalauréat Série S</h3>
               <p class="formation-school">Lycée — Thiès, Sénégal</p>
               <p class="formation-desc">Baccalauréat scientifique avec spécialité en mathématiques et sciences physiques.</p>
@@ -395,7 +386,7 @@
           <article class="formation-card reveal-up" style="--delay:0.15s">
             <div class="formation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
             <div class="formation-body">
-              <time class="formation-date" datetime="2022/2023">2022 — 2023</time>
+              <time class="formation-date" datetime="2024/2025">2024 — 2025</time>
               <h3 class="formation-title">Licence 1 Géomatique</h3>
               <p class="formation-school">Université Iba Der Thiam — Thiès</p>
               <p class="formation-desc">Introduction aux SIG, cartographie numérique, bases de données spatiales et initiation à la programmation.</p>
@@ -405,7 +396,7 @@
           <article class="formation-card formation-card--active reveal-up" style="--delay:0.3s" aria-current="true">
             <div class="formation-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/></svg></div>
             <div class="formation-body">
-              <time class="formation-date" datetime="2023/2025">2023 — 2025</time>
+              <time class="formation-date" datetime="2025/2026">2025 — 2026</time>
               <h3 class="formation-title">Licence 2 Géomatique</h3>
               <p class="formation-school">Université Iba Der Thiam — UFR Sciences de l'Ingénieur</p>
               <p class="formation-desc">Analyse spatiale, télédétection, développement web, statistiques avancées et outils SIG professionnels.</p>
@@ -434,7 +425,7 @@
               <div class="motivation-num">01</div>
             </div>
             <div class="motivation-body">
-              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="motivation-dot" aria-hidden="true"></div>
               <h3 class="motivation-title">La cartographie comme langage universel</h3>
               <p class="motivation-desc">Une carte parle à tout le monde. Visualiser l'espace est l'une des façons les plus puissantes de comprendre et d'agir sur le monde.</p>
             </div>
@@ -447,7 +438,7 @@
               <div class="motivation-num">02</div>
             </div>
             <div class="motivation-body">
-              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="motivation-dot" aria-hidden="true"></div>
               <h3 class="motivation-title">Rendre les données accessibles</h3>
               <p class="motivation-desc">Transformer des données complexes en interfaces claires et belles, pour que chacun comprenne les enjeux du territoire.</p>
             </div>
@@ -460,7 +451,7 @@
               <div class="motivation-num">03</div>
             </div>
             <div class="motivation-body">
-              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="motivation-dot" aria-hidden="true"></div>
               <h3 class="motivation-title">L'Afrique au cœur de mes projets</h3>
               <p class="motivation-desc">Contribuer à l'aménagement et au développement du territoire sénégalais et africain à travers les outils numériques et géospatiaux.</p>
             </div>
@@ -473,7 +464,7 @@
               <div class="motivation-num">04</div>
             </div>
             <div class="motivation-body">
-              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="motivation-dot" aria-hidden="true"></div>
               <h3 class="motivation-title">Alliance technologie &amp; environnement</h3>
               <p class="motivation-desc">La télédétection, l'analyse spatiale et la data science : des leviers puissants pour surveiller et protéger nos ressources naturelles.</p>
             </div>
@@ -486,7 +477,7 @@
               <div class="motivation-num">05</div>
             </div>
             <div class="motivation-body">
-              <div class="timeline-dot active" aria-hidden="true"></div>
+              <div class="motivation-dot active" aria-hidden="true"></div>
               <h3 class="motivation-title">Objectif : Ingénieure Géomaticienne</h3>
               <p class="motivation-desc">Devenir une professionnelle qui allie cartographie, développement web et intelligence des données pour un avenir plus juste et durable.</p>
             </div>
@@ -716,6 +707,20 @@
       </div>
     </section>
 
+    <!-- ════ CARTE INTERACTIVE ════ -->
+    <section id="map" aria-labelledby="map-title">
+      <div class="section-container">
+        <header class="section-header reveal-up">
+          <span class="section-tag" id="map-tag">Géolocalisation</span>
+          <h2 class="section-title" id="map-title">Carte Interactive</h2>
+          <p class="section-desc" id="map-desc">Explorez les lieux clés de mon parcours à Thiès.</p>
+        </header>
+        <div class="map-wrapper reveal-up">
+          <div id="leaflet-map" aria-label="Carte interactive de Thiès"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ════ CONTACT ════ -->
     <section id="contact" aria-labelledby="contact-title">
       <div class="section-container">
@@ -865,16 +870,22 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="arrow-icon" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
   </button>
   <button id="theme-toggle" aria-label="Changer le thème">
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    <svg class="compass-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="0.8" opacity="0.25"/>
+      <line x1="20" y1="3" x2="20" y2="8" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+      <line x1="20" y1="32" x2="20" y2="37" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+      <line x1="3" y1="20" x2="8" y2="20" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+      <line x1="32" y1="20" x2="37" y2="20" stroke="currentColor" stroke-width="0.8" opacity="0.45"/>
+      <g class="compass-needle">
+        <polygon points="20,5 17,20 20,18 23,20" fill="currentColor"/>
+        <polygon points="20,35 17,20 20,22 23,20" fill="currentColor" opacity="0.25"/>
+      </g>
+      <circle cx="20" cy="20" r="2" fill="currentColor" opacity="0.7"/>
+      <circle cx="20" cy="20" r="1" fill="#fff" opacity="0.9"/>
+    </svg>
   </button>
-  <button id="share-btn" aria-label="Partager" title="Copier le lien">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-  </button>
 
-
-
-
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="app.js"></script>
   <script>
     (function(){
