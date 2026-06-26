@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' https://*.tile.openstreetmap.org data: blob:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'">
   <meta name="description" content="Portfolio de Mariane Thiam — Étudiante en Géomatique & Développement Web. Découvrez mes projets, compétences et formations en cartographie, SIG et technologies web." />
   <meta name="author" content="Mariane Thiam" />
   <meta name="keywords" content="Mariane Thiam, portfolio, géomatique, SIG, développement web, cartographie, Thiès, Sénégal, UFR SI, télédétection" />
@@ -17,7 +18,7 @@
   <title>Mariane Thiam — Géomatique &amp; Développement Web</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a6b4a'/><text y='.9em' font-size='65' x='10' font-family='sans-serif' font-weight='bold' fill='white'>MT</text></svg>" />
   <link rel="stylesheet" href="style.css?v=1775649716" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" />
   <style>
     @keyframes autoHide{99%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
     #loader:not(.hidden){animation:autoHide 0.4s ease 1.8s forwards}
@@ -885,7 +886,7 @@
     </svg>
   </button>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
   <script src="app.js"></script>
   <script>
     (function(){

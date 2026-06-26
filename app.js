@@ -739,14 +739,20 @@ function validateField(fieldId){
 }
 function validateForm(){return validateField('contact-name')&&validateField('contact-email')&&validateField('contact-message');}
 
+function sanitizeInput(str){
+  var div=document.createElement('div');
+  div.textContent=str;
+  return div.textContent;
+}
+
 // â˜… Compteur de caractères
 function handleFormSubmit(e){
   e.preventDefault();
   if(!validateForm()){contactForm.querySelector('.invalid')?.focus();return;}
-  var name    = (document.getElementById('contact-name')?.value||'').trim();
-  var email   = (document.getElementById('contact-email')?.value||'').trim();
-  var message = (document.getElementById('contact-message')?.value||'').trim();
-  var subject = (document.getElementById('contact-subject')?.value||'Portfolio Contact');
+  var name    = sanitizeInput((document.getElementById('contact-name')?.value||'').trim());
+  var email   = sanitizeInput((document.getElementById('contact-email')?.value||'').trim());
+  var message = sanitizeInput((document.getElementById('contact-message')?.value||'').trim());
+  var subject = sanitizeInput((document.getElementById('contact-subject')?.value||'Portfolio Contact'));
   var mailtoBody = 'Bonjour Mariane,\n\n' + message + '\n\n---\nNom : ' + name + '\nEmail : ' + email;
   var mailtoLink = 'mailto:marianethiam64@gmail.com'
     + '?subject=' + encodeURIComponent('[Portfolio] ' + subject + '  ' + name)
